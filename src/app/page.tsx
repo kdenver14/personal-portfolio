@@ -42,12 +42,14 @@ export default function Home() {
           <TechMarquee />
           <Stack />
         </Section>
-        <Section id="activity" title="Activity">
-          <ContributionGraph />
-        </Section>
-        <Section id="contact" title="Contact">
-          <Contact />
-        </Section>
+        <div className="last-screen">
+          <Section id="activity" title="Activity">
+            <ContributionGraph />
+          </Section>
+          <Section id="contact" title="Contact">
+            <Contact />
+          </Section>
+        </div>
       </main>
       <SiteFooter />
       </div>

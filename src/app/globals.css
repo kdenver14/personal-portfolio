@@ -429,13 +429,13 @@
     margin-top: 5rem;
   }
 
-  /* Like the intro, these fill the screen, so a navbar jump shows the section alone with the next one below the
-     fold. Without it the page ends while Activity is on screen, a jump to Contact has nowhere left to scroll, and
-     on a tall screen Contact lands mid-screen under empty space. Short content keeps its size; the space goes
-     underneath. */
+  /* Like the intro, Projects fills the screen, so a navbar jump shows it alone with Experience below the fold.
+     Activity and Contact share the last screen as one block (the navbar's Contact jumps to Activity): together
+     they fill it, so scrolling reads them back to back and the jump always has room to land. The block's first
+     margin collapses through it, so the height counts from Activity's heading. Short content keeps its size; the
+     space goes underneath. */
   .section:has(> #projects),
-  .section:has(> #activity),
-  .section:has(> #contact) {
+  .last-screen {
     min-height: calc(100svh - var(--nav-clearance));
   }
 

@@ -7,8 +7,8 @@ const LINKS = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "technologies", label: "Technologies", short: "Tech" },
-  { id: "activity", label: "Activity" },
-  { id: "contact", label: "Contact" },
+  /* Activity and Contact share the last screen, so Contact jumps to the top of the pair and shows both. */
+  { id: "activity", label: "Contact" },
 ] as const;
 const SECTIONS = LINKS.map((link) => link.id);
 /** A section counts as current once its heading rises above this share of the viewport. */
