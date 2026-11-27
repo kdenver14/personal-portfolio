@@ -33,6 +33,7 @@ export default function Home() {
               <ProjectDetail project={project} />
             </ProjectDialog>
           ))}
+          <MoreProjects />
         </Section>
         <Section id="experience" title="Experience">
           <Experience />
@@ -43,9 +44,6 @@ export default function Home() {
         </Section>
         <Section id="activity" title="Activity">
           <ContributionGraph />
-        </Section>
-        <Section id="more-projects" title="More projects">
-          <MoreProjects />
         </Section>
         <Section id="contact" title="Contact">
           <Contact />

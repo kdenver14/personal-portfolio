@@ -27,6 +27,8 @@
   color-scheme: light;
   --measure: 40rem;
   --page-top: 6.5rem;
+  /* Where a navbar jump lands a section heading: clear of the floating navbar. */
+  --nav-clearance: 5.5rem;
   --particles-toggle-height: 2rem;
   --gutter: 1.25rem;
   --radius: 0.875rem;
@@ -134,7 +136,7 @@
 
   /* Headings jumped to from the floating navbar land below it, not under it. */
   .section-title {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: var(--nav-clearance);
   }
 
   /* ---------- Navbar ---------- */
@@ -425,6 +427,16 @@
 
   .section {
     margin-top: 5rem;
+  }
+
+  /* Like the intro, these fill the screen, so a navbar jump shows the section alone with the next one below the
+     fold. Without it the page ends while Activity is on screen, a jump to Contact has nowhere left to scroll, and
+     on a tall screen Contact lands mid-screen under empty space. Short content keeps its size; the space goes
+     underneath. */
+  .section:has(> #projects),
+  .section:has(> #activity),
+  .section:has(> #contact) {
+    min-height: calc(100svh - var(--nav-clearance));
   }
 
   .section-title {
@@ -2131,9 +2143,60 @@
 
   /* ---------- More projects ---------- */
 
-  /* Quieter than the featured rows: a name, one line and an arrow. The row itself is under List rows. */
-  .more {
-    border-top: 1px solid var(--color-line);
+  /* Folded under the featured rows: a quiet toggle row, then rows quieter than the featured ones (a name, one line
+     and an arrow). The row itself is under List rows. */
+  .more-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: -0.75rem;
+    padding: 0.875rem 0.75rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(var(--color-line), var(--color-line)) no-repeat center bottom / calc(100% - 1.5rem) 1px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    list-style: none;
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease-out),
+      color var(--t-fast) var(--ease-out);
+  }
+
+  .more-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .more-toggle:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .more-toggle:hover {
+      background-color: var(--color-panel);
+      color: var(--color-ink);
+    }
+  }
+
+  .more-fold[open] .more-toggle-closed,
+  .more-fold:not([open]) .more-toggle-open {
+    display: none;
+  }
+
+  .more-chevron {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .more-fold[open] .more-chevron {
+    transform: rotate(180deg);
   }
 
   .more-item {
