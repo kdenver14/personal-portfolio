@@ -31,7 +31,7 @@ Visitors are on desktop between other tabs, or on a phone from a LinkedIn messag
 - Static site, no backend, no CMS.
 - All project facts come from public GitHub repos; links must go to `github.com/kdenver14/<repo>`.
 - No live demos are deployed for any project today. The owner is recording demo videos (2026-10-20); featured projects take an optional MP4 with a visible description.
-- LinkedIn (added 2026-10-20): https://www.linkedin.com/in/kurt-chavez-952383290/
+- LinkedIn (added 2026-10-20, corrected 2026-11-28 to match the résumé): https://www.linkedin.com/in/kurt-chavez/
 - Undecided: résumé PDF, custom domain.
 
 ## Brand Commitments
