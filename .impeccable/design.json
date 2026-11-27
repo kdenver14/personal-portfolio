@@ -257,7 +257,7 @@
       "name": "Section Title",
       "kind": "custom",
       "refersTo": "section-title",
-      "description": "The small Slate sentence-case h2 that opens each section; no number, no rule.",
+      "description": "The small Slate sentence-case h2 that opens each section; no number, no rule. Activity's title is screen-reader only (owner, 2026-11-28): the streak opens without a visible heading.",
       "html": "<h2 class=\"ds-section-title\">Experience</h2>",
       "css": ".ds-section-title { font-family: var(--font-sans); margin: 0 0 1.75rem; font-size: 0.875rem; line-height: 1.4; font-weight: 500; color: var(--color-ink-3); }"
     },

@@ -43,7 +43,7 @@ export default function Home() {
           <Stack />
         </Section>
         <div className="last-screen">
-          <Section id="activity" title="Activity">
+          <Section id="activity" title="Activity" hideTitle>
             <ContributionGraph />
           </Section>
           <Section id="contact" title="Contact">
