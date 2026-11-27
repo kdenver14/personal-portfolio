@@ -455,10 +455,12 @@
 
   /* ---------- List rows ---------- */
 
-  /* Projects, More projects and Contact share one row: the name is the link and stretches over its row, which
-     tints on hover. Rows bleed 0.75rem past the column so the tint has room; the hairlines stay column-wide. */
+  /* Projects, More projects, the "View more" toggle and Contact share one row: the name is the link (or the whole
+     row is the toggle) and stretches over its row, which tints on hover. Rows bleed 0.75rem past the column so the
+     tint has room; the hairlines stay column-wide. */
   .project-row,
   .more-item,
+  .more-toggle,
   .contact-row {
     position: relative;
     margin-inline: -0.75rem;
@@ -484,7 +486,8 @@
 
   .project-row:has(.project-name:focus-visible),
   .more-item:has(.more-name:focus-visible),
-  .contact-row:has(.contact-name:focus-visible) {
+  .contact-row:has(.contact-name:focus-visible),
+  .more-toggle:focus-visible {
     outline: 2px solid var(--color-blue);
     outline-offset: -2px;
   }
@@ -493,6 +496,7 @@
   @media (hover: hover) {
     .project-row:hover,
     .more-item:hover,
+    .more-toggle:hover,
     .contact-row:hover {
       background-color: var(--color-panel);
     }
@@ -2149,10 +2153,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-inline: -0.75rem;
     padding: 0.875rem 0.75rem;
-    border-radius: 0.5rem;
-    background: linear-gradient(var(--color-line), var(--color-line)) no-repeat center bottom / calc(100% - 1.5rem) 1px;
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-ink-2);
@@ -2167,14 +2168,8 @@
     display: none;
   }
 
-  .more-toggle:focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: -2px;
-  }
-
   @media (hover: hover) {
     .more-toggle:hover {
-      background-color: var(--color-panel);
       color: var(--color-ink);
     }
   }

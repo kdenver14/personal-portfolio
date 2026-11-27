@@ -10,8 +10,7 @@ const LINKS = [
   { id: "activity", label: "Activity" },
   { id: "contact", label: "Contact" },
 ] as const;
-/** Every section heading in page order, including ones without a link, so a section between links lights none. */
-const SECTIONS = ["projects", "experience", "technologies", "activity", "contact"];
+const SECTIONS = LINKS.map((link) => link.id);
 /** A section counts as current once its heading rises above this share of the viewport. */
 const ACTIVE_LINE = 0.3;
 /** No element has this id, so the browser scrolls to the very top: the intro alone, as on a first visit. */

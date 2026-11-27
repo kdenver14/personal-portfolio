@@ -25,18 +25,18 @@ export function MoreProjects() {
             <path d="M3 4.5 6 7.5 9 4.5" />
           </svg>
         </summary>
-        <ul className="more">
-        {MORE.map(({ project, replay }) => (
-          <li key={project.repo} className="more-item">
-            <a className="more-name" href={`#${replay.id}`} aria-haspopup="dialog">
-              {project.name}
-            </a>
-            <span className="more-desc">{project.function}</span>
-            <span className="more-arrow" aria-hidden="true">
-              →
-            </span>
-          </li>
-        ))}
+        <ul>
+          {MORE.map(({ project, replay }) => (
+            <li key={project.repo} className="more-item">
+              <a className="more-name" href={`#${replay.id}`} aria-haspopup="dialog">
+                {project.name}
+              </a>
+              <span className="more-desc">{project.function}</span>
+              <span className="more-arrow" aria-hidden="true">
+                →
+              </span>
+            </li>
+          ))}
         </ul>
         <a className="more-all" href={GITHUB_REPOS_URL} target="_blank" rel="noopener noreferrer">
           All projects on GitHub

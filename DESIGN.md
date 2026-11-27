@@ -11,6 +11,7 @@ colors:
   panel: "#eaeef3"
   panel-hover: "#e1e6ed"
   blue: "#0a5bd3"
+  mark: "#8b95a1"
 typography:
   display:
     fontFamily: "Instrument Serif, Georgia, serif"
@@ -112,7 +113,7 @@ components:
   project-row:
     textColor: "{colors.ink}"
     rounded: "{rounded.node}"
-    padding: "1.125rem 0.75rem"
+    padding: "1.25rem 0.75rem"
   project-row-hover:
     backgroundColor: "{colors.panel}"
   project-row-title:
@@ -121,9 +122,8 @@ components:
   project-row-summary:
     textColor: "{colors.ink-2}"
     typography: "{typography.summary}"
-  project-row-tags:
-    textColor: "{colors.ink-2}"
-    typography: "{typography.caption}"
+  project-mark:
+    textColor: "{colors.mark}"
   project-meta:
     textColor: "{colors.ink-2}"
     typography: "{typography.small}"
@@ -188,9 +188,9 @@ components:
 
 **Creative North Star: "The Quiet Column"**
 
-One narrow column on a cool near-white with a faint blue cast, about 640px, read top to bottom like a well-made personal page. It runs name, role line and short bio, a facts card (studying, open to, local time), four project rows, experience, a Technologies section that opens with a sliding strip of logos and then lists every technology, the longest contribution streak, six more repos with a link to the rest on GitHub, and how to reach them. Instrument Serif at 400 carries the voice moments: the 40px name, project names and dialog titles. Instrument Sans carries everything else at small, even sizes. JetBrains Mono appears only where the content is literally code or a file name.
+One narrow column on a cool near-white with a faint blue cast, about 640px, read top to bottom like a well-made personal page. It runs name, role line and short bio, a facts card (studying, open to, local time), four project rows with six more repos folded under them, experience, a Technologies section that opens with a sliding strip of logos and then lists every technology, the longest contribution streak, and how to reach them. Instrument Serif at 400 carries the voice moments: the 40px name, project names and dialog titles. Instrument Sans carries everything else at small, even sizes. JetBrains Mono appears only where the content is literally code or a file name.
 
-The owner's standing steer governs every surface: "not too bold, professionalism with taste". The page stays a summary. Each featured project is a hairline row with a serif name and an arrow, one short line and tags. The row opens a native dialog keyed to the URL hash, and the full story lives there. That story is the overview, a live diagram of the project working, gesture data or a code listing, a Details list and the source link. Whitespace groups the page. Hairlines appear only in lists: Projects, More projects, Contact, the dialog's Details, the dialog foot and the footer.
+The owner's standing steer governs every surface: "not too bold, professionalism with taste". The page stays a summary. Each featured project is a hairline row: a serif name (with its status beside it while unfinished), one short line, and a small drawing of its demo. The row opens a native dialog keyed to the URL hash, and the full story lives there. That story is the overview, a live diagram of the project working, gesture data or a code listing, a Details list and the source link. Whitespace groups the page. Hairlines appear only in lists: Projects with its More projects fold, Contact, the dialog's Details, the dialog foot and the footer.
 
 The owner retired the DIP-8 chip on 2026-10-23 after three redesigns. Its place under the tech strip went briefly to a "How I write code" block (rejected: no visual) and then a dot globe (rejected: "just a globe", no facts). What the owner liked in the chip was a visual whose parts are facts about them. An ID badge on a swinging strap followed and was rejected too: the owner had to wait for it to stop moving to read it. Then three parody formats (a food label, a receipt, an index card with a stamp) were rejected as corny. "At a glance", a summary panel with a code-share bar, came next and was dropped the same day for repeating the page: the availability line, the projects, the pull request, the streak and the links all appear elsewhere. A language line (home and four languages as transit stops) followed, then lost its notes to the Technologies section. On 2026-10-24 the owner asked what a large company's recruiter wants, and the slot became a facts card: where they study, what they're open to, and their local time. The intro's Email/GitHub/LinkedIn row went too, since Contact carries them. Rules for this slot: only facts found nowhere else on the page, readable at load, in plain copy that would work on a résumé. Light only, by design (`color-scheme: light`).
 
@@ -214,10 +214,10 @@ A grey-ink palette on a cool near-white with a faint blue cast, the owner's "not
 - **Paper** (`paper`): the page, the dialog surface, the Close pill, the live diagram's empty stops and method chip, and the theme colour.
 - **Ink** (`ink`): the name, project names and dialog titles, links, the facts card's values, code, and text selection (ink background, paper text). At 40% it is the dialog backdrop.
 - **Graphite** (`ink-2`): the role line, bio, project lines, project and dialog meta and tags, the tech strip, dialog overview text, the contact line, captions inside panels, the facts card's details, code-listing line numbers and comments, and gesture labels.
-- **Slate** (`ink-3`): section titles, the facts card's labels, the dialog sub-heading ("Details"), fact labels, the strip's logos, the arrows on Projects and More projects rows, the footer, and captions on Paper.
+- **Slate** (`ink-3`): section titles, the facts card's labels, the dialog sub-heading ("Details"), fact labels, the strip's logos, the arrows on More projects rows, the footer, and captions on Paper.
 - **Hairline** (`line`): the rule above the intro facts, row rules in Projects, More projects, Contact and Details, the rule above the dialog foot, the footer's top rule and the Close pill's resting border.
 - **Hairline Strong** (`line-strong`): resting link underlines, the live diagram's line and resting stops, the tech strip's dot separators and the Close pill's hover border.
-- **Panel** (`panel`): the live diagram and code panels, the placeholder fill of a demo video, and the tint of a hovered list row (Projects, More projects, Contact).
+- **Panel** (`panel`): the live diagram and code panels, the placeholder fill of a demo video, and the tint of a hovered list row (Projects, More projects, the "View more" toggle, Contact).
 - **Panel Hover** (`panel-hover`): the navbar link for the section in view, and nothing else.
 
 ### Named Rules
@@ -238,11 +238,11 @@ A grey-ink palette on a cool near-white with a faint blue cast, the owner's "not
 - **Headline** (Serif 400, 2.25rem, line-height 1.05): the project name at the top of its dialog.
 - **Title** (Serif 400, 1.375rem, line-height 1.15): project names in the Projects rows.
 - **Body** (Sans 400, 1rem, line-height 1.65): bio, dialog overview, contact line. Contact's email row ends in a Copy pill (Hairline Strong border on Paper, Sans 500 0.8125rem). After a copy it reads "Copied" in Signal Blue for 1.6s. The 40rem column holds lines near 75ch.
-- **Summary** (Sans 400, 0.9375rem, line-height 1.55): the one short line in a project row.
+- **Summary** (Sans 400, 1rem, line-height 1.55): the one short line in a project row.
 - **Body List** (Sans 400, 0.9375rem, line-height 1.5): More projects rows (names at 500), Details facts (line-height 1.45) and the tech strip.
 - **Label** (Sans 500, 0.875rem, line-height 1.4, Slate, sentence case): section titles and dialog sub-headings. These are real headings, not kickers over another heading. The Close pill uses the same size and weight in Ink.
 - **Small** (Sans 400, 0.875rem): project meta, status, and tags in the dialog foot.
-- **Caption** (Sans 400, 0.8125rem, line-height 1.5): panel captions (centred, Graphite), tags in project rows, the video caption (Slate), fact labels, live-diagram stops and the footer.
+- **Caption** (Sans 400, 0.8125rem, line-height 1.5): panel captions (centred, Graphite), the video caption (Slate), fact labels, live-diagram stops and the footer.
 - **Micro** (Sans 400, 0.75rem): pin sublabels, gesture labels, code inside panel captions.
 - **Mono** (400, 0.8125rem, line-height 1.7): code listings, file names and code values in Details.
 
@@ -255,13 +255,13 @@ A grey-ink palette on a cool near-white with a faint blue cast, the owner's "not
 
 One centred column, max width 40rem plus a 1.25rem gutter each side, at every viewport. There is no header bar and no navigation. The page starts 4.5rem from the top, or 7.5rem at 48rem and up, with the name first and nothing above it.
 
-Vertical rhythm comes from space. Sections sit 5rem apart, or 6.5rem at 48rem and up. A section title sits 1.75rem above its content. The intro fills the first screen on its own (at least the viewport height less the 6.5rem page top), with its content set a little above centre, so every section the navbar links to starts below the fold. In the intro, the facts sit 2.5rem below the bio. The tech strip leads the Technologies section, 1.75rem above its groups. The footer sits 6rem below the last section.
+Vertical rhythm comes from space. Sections sit 5rem apart, or 6.5rem at 48rem and up. A section title sits 1.75rem above its content. The intro fills the first screen on its own (at least the viewport height less the 6.5rem page top), with its content set a little above centre, so every section the navbar links to starts below the fold. Projects, Activity and Contact also fill the screen below the navbar (at least 100svh less `--nav-clearance`, 5.5rem), so a navbar jump shows that section alone and the jump to Contact always has room to scroll. Short content keeps its size and the space falls underneath. Experience and Technologies keep their natural height. In the intro, the facts sit 2.5rem below the bio. The tech strip leads the Technologies section, 1.75rem above its groups. The footer sits 6rem below the last section.
 
-Projects are a list of rows inside the column, like More projects and Contact, one column at every width.
+Projects are a list of rows inside the column, one column at every width, with More projects folded under them.
 
 The project dialog is up to 44rem wide (always 1rem clear of each viewport edge) and at most 90dvh tall (capped at 64rem). It scrolls inside itself. Its body has 1.5rem side padding, or 2.5rem from 40rem, and 1.75rem between blocks. Below 40rem the dialog becomes a bottom sheet: full width, up to 92dvh, attached to the bottom edge. The page behind an open dialog does not scroll.
 
-No project shows a year, by the owner's choice on 2026-10-25: rows put the name left and an arrow right, aligned on the baseline. The breakpoints are 40rem (dialog sheet, live-diagram stops from down to across, gesture panels from three to five across, More projects rows from two lines to 11rem name, description and year) and 48rem (page-top and section spacing).
+No project shows a year, by the owner's choice on 2026-10-25. Featured rows put the name and line left and the demo drawing right; More projects rows put the name left and an arrow right. The breakpoints are 40rem (dialog sheet, live-diagram stops from down to across, gesture panels from three to five across, project drawings from 5.5rem to 4.25rem wide, More projects rows from two lines to 11rem name, description and arrow) and 48rem (page-top and section spacing).
 
 ### Named Rules
 **The Space Groups Rule.** Group with whitespace and the panel fill. Hairlines are for lists only: the intro facts, the Projects, More projects and Contact rows, the Details facts, the rule above the dialog foot and the footer. Never put dividers between sections.
@@ -302,7 +302,13 @@ A small Slate Label `h2` in sentence case, 1.75rem above the section's content. 
 - **Caption:** inside the panel, centred, Graphite Caption, 1.25rem below the figure.
 
 ### Project Row
-The name is the link to the project's dialog (`#project-id`) and stretches over its row, as in More projects and Contact. The order is: the serif Title with a Slate → on the right; a Signal Blue "In development" when it applies; a Graphite Summary of one short line; and Graphite tags at Caption size. A hairline sits above the list and under each row. Rows have 1.125rem vertical padding and 0.375rem between lines, and bleed 0.75rem past the column. On hover (pointer devices only) the row tints Panel inside an 8px radius over 160ms, and the arrow turns Ink and nudges right. Keyboard focus draws the blue ring inside the row. A long name wraps rather than pushing the arrow off the row.
+The name is the link to the project's dialog (`#project-id`) and stretches over its row, as in More projects and Contact. The left column holds the serif Title, with a Signal Blue "In development" (0.8125rem) on the same line when it applies, then a Graphite Summary of one short line. The right column holds the Project Mark, centred across both lines. There are no tags and no arrow on the row, by the owner's choice on 2026-11-28; tags stay in the dialog. A hairline sits above the list and under each row. Rows have 1.25rem vertical padding and 0.25rem between lines, and bleed 0.75rem past the column. On hover (pointer devices only) the row tints Panel inside an 8px radius over 160ms. Keyboard focus draws the blue ring inside the row. A long name wraps, and the status wraps under it.
+
+### Project Mark
+A small aria-hidden SVG of each featured project's demo, drawn from the same data in `featured.ts` (`src/components/project-mark.tsx`). The owner picked it from a specimen of three row twists on 2026-11-28. Every mark shares one 88 by 48 box: 5.5rem wide, or 4.25rem below 40rem.
+- **Marks:** uptime-monitor's pipeline stops (solid where built, dashed where planned, the track running between them); DSA's {6, 4, 2, 5, 1, 3} as round-capped bars; the mean recorded `open_hand` pose as joints and bones; and the Int wrapper's `a + b` in Mono over its result, `15`, in the serif.
+- **Colour:** Mark grey (#8b95a1) at rest. It is decorative and aria-hidden, so it has no contrast floor. The mark turns Signal Blue while its row is hovered or focused.
+- **Beat:** hovering (pointer devices only) or focusing the row plays one CSS-only beat. The bars slide to their sorted slots (600ms). A Signal Blue pulse runs the pipeline (1.6s linear loop). The hand crossfades to the `peace` pose. The Int cycles five operator lines, one per 900ms `--beat`. Under reduced motion the pulse and the cycle don't run, and the slide and crossfade snap.
 
 ### Project Dialog
 A native modal `<dialog>` opened from the URL hash. A direct link opens it, and Back closes it. Escape, a backdrop click and the Close pill also close it. It is a Paper surface with an 18px radius, the system's one shadow and a 40% ink backdrop. It rises 12px and fades in over 200ms on the house ease-out, with no animation under reduced motion. A sticky bar at the top holds the Close pill on the right. The body runs in this order:
@@ -318,7 +324,7 @@ A native modal `<dialog>` opened from the URL hash. A direct link opens it, and 
 A hairline definition list. There is a top rule on the list, then each fact has a 1px Hairline bottom rule and 0.625rem vertical padding. The Slate Caption label sits over the Ink value. Code values are Mono at 0.8125rem and break anywhere. The tight padding is deliberate list density.
 
 ### Tags
-Plain text in Graphite: 0.8125rem in project rows, 0.875rem in the dialog foot. Middle dots trail each tag, so a wrapped line never starts with a dot. There are no boxes, pills or fills.
+Plain text in Graphite, 0.875rem in the dialog foot. Featured rows carry no tags; they live in the dialog. Middle dots trail each tag, so a wrapped line never starts with a dot. There are no boxes, pills or fills.
 
 ### Tech Strip
 A single line of 18 monochrome logos for the main technologies, sliding right to left in a linear loop of 2.5s per logo (45s), so adding logos lengthens the loop without speeding it up. It is a short accent; the Technologies section carries the full list. Every logo path lives in `src/content/logos.ts`, shared with the Contact links.
@@ -347,8 +353,8 @@ A panel with a head row above a Mono body at line-height 1.7. The head holds the
 ### Navbar
 A floating pill, fixed 0.875rem below the top edge so it never touches it, as wide as the column plus 2rem. It is translucent Paper (78%) with a 14px blur, a Hairline border and a soft shadow.
 - The brand "Denver" in Instrument Serif links to `#top`, which scrolls to the very top of the page, so it lands on the intro alone as on a first visit, not on the name heading. Section links in page order (Projects, Experience, Technologies, Activity, Contact) are 0.875rem 500 Graphite pills that tint Panel on hover. From 40rem a filled Ink "Résumé" pill with Paper text ends the row, opening the PDF in a new tab; it is the one filled pill, so it reads apart from the section links. Below 40rem it is hidden (the same button leads the intro there, under the bio) and the brand gives way so all five links fit, centred: Technologies reads "Tech", and the links shrink to 0.8125rem, then 0.75rem below 24rem.
-- The section in view is marked: its heading has risen above 30% of the viewport. It gets `aria-current` and a Panel-hover fill. A section without a link, such as More projects, marks none.
-- Headings jumped to land 5.5rem down, clear of the bar. The page's top padding is 6.5rem.
+- The section in view is marked: its heading has risen above 30% of the viewport. It gets `aria-current` and a Panel-hover fill. Every section has a link, so the scroll-spy list is built from the links.
+- Headings jumped to land 5.5rem down (`--nav-clearance`), clear of the bar. The page's top padding is 6.5rem.
 - On phones the links tighten. Below 23rem the brand hides and the links centre.
 
 ### Activity (longest streak)
@@ -378,9 +384,9 @@ Roles, newest first, on a vertical timeline. Each role has 1.25rem vertical padd
   - Under reduced motion the timeline is still.
 
 ### More Projects List
-Six repos the owner chose, each with a replay, newest first. Everything else is one link away: "View more projects ↗" under the list opens the GitHub repositories tab in a new tab. It is Sans 500 at 0.875rem, and the arrow nudges up and right on hover. The owner cut the list from 13 rows (2026-10-22) because a replay for every repo was not worth it.
+Six repos the owner chose, each with a replay, newest first. Since 2026-11-28 they sit inside Projects, folded under the featured rows in a native `<details>`: the owner found a separate section at the end of the page awkward. The toggle is a list row in Graphite Sans 500 at 0.9375rem, "View 6 more projects" with a down chevron, which reads "View fewer projects" with the chevron turned up while open. It shares the rows' bleed, radius, hairline, Panel hover tint and focus ring, and its text turns Ink on hover. The pop-ups sit outside the fold, so a direct link opens one while the list is closed. Everything else is one link away: "All projects on GitHub ↗" under the list opens the GitHub repositories tab in a new tab. It is Sans 500 at 0.875rem, and the arrow nudges up and right on hover. The owner cut the list from 13 rows (2026-10-22) because a replay for every repo was not worth it.
 
-A hairline list. There is a top rule on the first row, then each row has a 1px Hairline bottom rule and 0.75rem vertical padding. The tight row padding is deliberate list density, confirmed by the owner. Each row shows the name (500), a one-line description in Graphite and a Slate →.
+A hairline list. The toggle's rule sits above the first row, then each row has a 1px Hairline bottom rule and 0.75rem vertical padding. The tight row padding is deliberate list density, confirmed by the owner. Each row shows the name (500), a one-line description in Graphite and a Slate →.
 - **Interaction:** quieter than the featured rows, by the owner's choice.
   - The whole row opens the project's pop-up (below): the name's link, to `#<id>`, is stretched over it. Every row has a replay; the build fails if one is missing.
   - Rows bleed 0.75rem past the column so the hover tint has room. The hairlines stay column-wide.
@@ -453,7 +459,7 @@ Hand-landmark skeletons drawn from real training data. They appear only in the H
 ## Do's and Don'ts
 
 ### Do:
-- **Do** present each featured project as a hairline row (serif name and arrow, one short line, tags) that opens its full story in a hash-keyed dialog.
+- **Do** present each featured project as a hairline row (serif name, one short line, a small drawing of its demo) that opens its full story in a hash-keyed dialog.
 - **Do** keep the open dialog the only lifted surface: Paper, 18px radius, one soft shadow, 40% ink backdrop, a bottom sheet below 40rem.
 - **Do** make links Ink with a Hairline Strong underline that darkens on hover over 160ms.
 - **Do** separate sections with space (5rem to 6.5rem between sections), and keep hairlines for lists.
