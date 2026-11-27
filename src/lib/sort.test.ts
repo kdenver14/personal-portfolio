@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SortRun } from "@/domain/datasheet";
-import { sortAt, sortDuration, sortSteps } from "./sort";
+import { sortAt, sortDuration, sortSteps, sortedSlots } from "./sort";
 
 const BUBBLE: SortRun = { algorithm: "bubble", file: "bubbleSort.cpp", values: [6, 4, 2, 5, 1, 3] };
 const SELECTION: SortRun = { algorithm: "selection", file: "selectionSort.cpp", values: [6, 4, 2, 5, 1, 3] };
@@ -54,5 +54,19 @@ describe("sortAt", () => {
 
   it("plays runs back to back", () => {
     expect(sortAt([BUBBLE, SELECTION], sortDuration([BUBBLE]) + 1).run).toBe(1);
+  });
+});
+
+describe("sortedSlots", () => {
+  it("gives each value the slot it ends in once sorted", () => {
+    expect(sortedSlots([6, 4, 2, 5, 1, 3])).toEqual([5, 3, 1, 4, 0, 2]);
+  });
+
+  it("keeps equal values in their original order", () => {
+    expect(sortedSlots([2, 1, 2])).toEqual([1, 0, 2]);
+  });
+
+  it("returns no slots for an empty array", () => {
+    expect(sortedSlots([])).toEqual([]);
   });
 });

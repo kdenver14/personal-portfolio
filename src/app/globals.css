@@ -15,6 +15,8 @@
   --color-panel: #eaeef3;
   --color-panel-hover: #e1e6ed;
   --color-blue: #0a5bd3;
+  /* Project marks at rest: decorative and aria-hidden, so lighter than ink-3. */
+  --color-mark: #8b95a1;
 
   --font-sans: var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
@@ -505,25 +507,39 @@
     margin-left: 0.5rem;
   }
 
-  /* Each featured project carries more than a More projects row: a serif name and an arrow, the status while
-     unfinished, one short line and the tags. The full story is in its dialog. */
+  /* Each featured project is its serif name (with its status while unfinished) and one short line, beside a small
+     drawing of its demo that plays one beat when the row is pointed at. The tags and full story are in its dialog. */
   .project-list {
     border-top: 1px solid var(--color-line);
   }
 
   .project-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    padding: 1.125rem 0.75rem;
+    --mark-width: 5.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--mark-width);
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0.25rem;
+    padding: 1.25rem 0.75rem;
   }
 
-  /* A long name wraps instead of pushing the arrow off the row. */
+  @media (max-width: 39.99rem) {
+    .project-row {
+      --mark-width: 4.25rem;
+      column-gap: 0.75rem;
+    }
+  }
+
+  /* A long name wraps, and the status wraps under it instead of squeezing it. */
   .project-row-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    column-gap: 1rem;
+    column-gap: 0.625rem;
+  }
+
+  .project-row-head .status-preview {
+    font-size: 0.8125rem;
   }
 
   .project-row-title {
@@ -537,27 +553,161 @@
     text-decoration-color: transparent;
   }
 
-  .project-row-arrow {
-    color: var(--color-ink-3);
-    transition:
-      color var(--t-fast) var(--ease-out),
-      transform var(--t-fast) var(--ease-out);
-  }
-
-  .project-row:hover .project-row-arrow,
-  .project-row:has(.project-name:focus-visible) .project-row-arrow {
-    color: var(--color-ink);
-    transform: translateX(3px);
-  }
-
   .project-row-summary {
-    font-size: 0.9375rem;
+    grid-column: 1;
     line-height: 1.55;
     color: var(--color-ink-2);
   }
 
-  .project-row .tags {
-    font-size: 0.8125rem;
+  /* ---------- Projects: marks ---------- */
+
+  .project-mark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--color-mark);
+    transition: color 220ms var(--ease-out);
+  }
+
+  .mark-track,
+  .mark-bone {
+    stroke: currentColor;
+    stroke-opacity: 0.45;
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  .mark-stop,
+  .mark-bar,
+  .mark-joint {
+    fill: currentColor;
+  }
+
+  .mark-stop.is-planned {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-dasharray: 2 2;
+  }
+
+  .mark-pulse {
+    fill: var(--color-blue);
+    opacity: 0;
+  }
+
+  .mark-bar {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .mark-hand {
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .mark-hand.is-hover,
+  .mark-beat:not(:first-child) {
+    opacity: 0;
+  }
+
+  .mark-expression {
+    font: 500 11px var(--font-mono);
+    fill: currentColor;
+    opacity: 0.75;
+  }
+
+  .mark-result {
+    font: 400 30px var(--font-serif);
+    fill: currentColor;
+  }
+
+  /* Tabbing to a row, or pointing at it where a pointer can hover, plays its mark's beat. Hover is gated like the
+     row tint, so a tapped row on a phone doesn't keep looping after its dialog closes. */
+  .project-row:has(.project-name:focus-visible) .project-mark {
+    color: var(--color-blue);
+  }
+
+  .project-row:has(.project-name:focus-visible) .mark-bar {
+    transform: translateX(var(--shift));
+  }
+
+  .project-row:has(.project-name:focus-visible) .mark-hand {
+    opacity: 0;
+  }
+
+  .project-row:has(.project-name:focus-visible) .mark-hand.is-hover {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .project-row:hover .project-mark {
+      color: var(--color-blue);
+    }
+
+    .project-row:hover .mark-bar {
+      transform: translateX(var(--shift));
+    }
+
+    .project-row:hover .mark-hand {
+      opacity: 0;
+    }
+
+    .project-row:hover .mark-hand.is-hover {
+      opacity: 1;
+    }
+  }
+
+  /* The Int mark shows OPERATOR_BEATS (5) beats, one --beat each; mark-beat's 20% window is that 1/5. */
+  .project-mark {
+    --beat: 900ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-row:has(.project-name:focus-visible) .mark-pulse {
+      animation: mark-pulse 1.6s linear infinite;
+    }
+
+    .project-row:has(.project-name:focus-visible) .mark-beat {
+      animation: mark-beat calc(var(--beat) * 5) linear infinite;
+      animation-delay: calc(var(--i) * var(--beat));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .project-row:hover .mark-pulse {
+      animation: mark-pulse 1.6s linear infinite;
+    }
+
+    .project-row:hover .mark-beat {
+      animation: mark-beat calc(var(--beat) * 5) linear infinite;
+      animation-delay: calc(var(--i) * var(--beat));
+    }
+  }
+
+  @keyframes mark-pulse {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(var(--run));
+    }
+  }
+
+  @keyframes mark-beat {
+    0%,
+    19.9% {
+      opacity: 1;
+    }
+    20%,
+    100% {
+      opacity: 0;
+    }
   }
 
   /* ---------- Project dialog ---------- */

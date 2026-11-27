@@ -73,6 +73,16 @@ export function sortSteps(run: SortRun): SortStep[] {
   return STEPS[run.algorithm](run.values);
 }
 
+/** The slot each value ends in once the array is sorted ascending; equal values keep their order. */
+export function sortedSlots(values: readonly number[]): number[] {
+  const order = values.map((value, index) => ({ value, index })).sort((a, b) => a.value - b.value || a.index - b.index);
+  const slots = new Array<number>(values.length);
+  order.forEach(({ index }, slot) => {
+    slots[index] = slot;
+  });
+  return slots;
+}
+
 const stepSpan = (step: SortStep) => (step.kind === "compare" ? COMPARE_MS : step.kind === "swap" ? SWAP_MS : 0);
 const runSpan = (run: SortRun) => RUN_INTRO_MS + sortSteps(run).reduce((sum, step) => sum + stepSpan(step), 0) + RUN_OUTRO_MS;
 
