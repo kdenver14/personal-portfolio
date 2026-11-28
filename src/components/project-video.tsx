@@ -1,6 +1,6 @@
 import type { ProjectVideo } from "@/domain/datasheet";
 
-/** A demo recording. Never autoplays; the description is the visible text alternative. */
+/** A demo recording. Never autoplays; the description is its text alternative, read by screen readers but hidden from view. */
 export function ProjectVideoFigure({ video }: { video: ProjectVideo }) {
   return (
     <figure className="media">
@@ -16,7 +16,7 @@ export function ProjectVideoFigure({ video }: { video: ProjectVideo }) {
         <source src={video.src} type="video/mp4" />
         {video.captions ? <track kind="captions" src={video.captions} srcLang="en" label="English" default /> : null}
       </video>
-      <figcaption className="caption">{video.description}</figcaption>
+      <figcaption className="sr-only">{video.description}</figcaption>
     </figure>
   );
 }
