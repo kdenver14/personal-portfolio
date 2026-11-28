@@ -1,7 +1,6 @@
 /** Pure timelines for the featured projects' live diagrams: what each one shows `ms` into its demo. */
 
 import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode, OperatorBeat } from "@/domain/datasheet";
-import { sortDuration } from "./sort";
 import { segmentAt } from "./timeline";
 
 /** Time for the pulse to travel from one stop to the next; skipping stops takes proportionally longer. */
@@ -198,8 +197,9 @@ export function demoDuration(demo: Demo): number {
   switch (demo.kind) {
     case "pipeline":
       return requestSpan(demo.create) + demo.checks.reduce((sum, check) => sum + checkSpan(check), 0);
-    case "sort":
-      return sortDuration(demo.runs);
+    case "analysis":
+      // A still has no timeline.
+      return 0;
     case "gesture":
       return demo.beats.length * gestureSpan(demo.stops.length);
     case "operators":

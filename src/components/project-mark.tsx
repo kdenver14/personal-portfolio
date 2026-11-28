@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import type { Demo, OperatorBeat, PipelineStop } from "@/domain/datasheet";
 import samples from "@/data/gesture-samples.json";
 import { HAND_CONNECTIONS, meanPose, parseGestureFile, type Point } from "@/lib/landmarks";
-import { sortedSlots } from "@/lib/sort";
 
 type CSSVars = CSSProperties & Record<`--${string}`, string>;
 
@@ -15,9 +14,13 @@ const DECIMALS = 1;
 const STOP_RADIUS = 3.4;
 const PULSE_RADIUS = 2;
 
-const BAR_WIDTH = 5;
-const BAR_MAX_HEIGHT = 42;
-const BAR_BASE = 46;
+/** Illustrative, not read from a recording: a waveform in two speakers' turns, as Whisper and pyannote split it. */
+const WAVE_HEIGHTS = [8, 14, 22, 12, 26, 18, 9, 4, 16, 30, 20, 34, 24, 12, 6, 18, 28, 14, 22, 10, 16, 8];
+/** The bars the second speaker says. */
+const SECOND_SPEAKER = new Set([7, 8, 9, 10, 11, 12, 13, 14]);
+const WAVE_STEP = 4;
+const WAVE_BAR = 2.2;
+const PLAYHEAD_WIDTH = 1.4;
 
 const JOINT_RADIUS = 1.6;
 const HAND_SCALE = 60;
@@ -69,27 +72,29 @@ function PipelineMark({ stops }: { stops: readonly PipelineStop[] }) {
   );
 }
 
-/** DSA: the array the sorts start from; each bar slides to the slot it ends in. */
-function SortMark({ values }: { values: readonly number[] }) {
-  const slots = sortedSlots(values);
-  const slot = (WIDTH - 2 * INSET) / Math.max(values.length, 1);
-  const tallest = Math.max(...values, 1);
-  return values.map((value, i) => {
-    const height = at((value / tallest) * BAR_MAX_HEIGHT);
-    const shift: CSSVars = { "--shift": `${at(((slots[i] ?? i) - i) * slot)}px` };
-    return (
-      <rect
-        key={i}
-        className="mark-bar"
-        x={at(INSET + i * slot + (slot - BAR_WIDTH) / 2)}
-        y={at(BAR_BASE - height)}
-        width={BAR_WIDTH}
-        height={height}
-        rx={BAR_WIDTH / 2}
-        style={shift}
-      />
-    );
-  });
+/** HR Sentiment Analysis: a recording in two speakers' turns, which a playhead reads on hover. */
+function WaveformMark() {
+  const run: CSSVars = { "--run": `${WIDTH}px` };
+  return (
+    <>
+      {WAVE_HEIGHTS.map((height, i) => {
+        const delay: CSSVars = { "--at": String(i / WAVE_HEIGHTS.length) };
+        return (
+          <rect
+            key={i}
+            className={SECOND_SPEAKER.has(i) ? "mark-wave is-second" : "mark-wave"}
+            x={INSET / 2 + i * WAVE_STEP}
+            y={HEIGHT / 2 - height / 2}
+            width={WAVE_BAR}
+            height={height}
+            rx={WAVE_BAR / 2}
+            style={delay}
+          />
+        );
+      })}
+      <rect className="mark-playhead" x={0} y={INSET / 2} width={PLAYHEAD_WIDTH} height={HEIGHT - INSET} rx={PLAYHEAD_WIDTH / 2} style={run} />
+    </>
+  );
 }
 
 function Hand({ pose, className }: { pose: readonly Point[]; className: string }) {
@@ -124,8 +129,8 @@ function MarkBody({ demo }: { demo: Demo }) {
   switch (demo.kind) {
     case "pipeline":
       return <PipelineMark stops={demo.stops} />;
-    case "sort":
-      return <SortMark values={demo.runs[0]?.values ?? []} />;
+    case "analysis":
+      return <WaveformMark />;
     case "gesture":
       return (
         <>

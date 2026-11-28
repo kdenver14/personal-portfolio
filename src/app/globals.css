@@ -134,8 +134,8 @@
     padding: var(--page-top) var(--gutter) 0;
   }
 
-  /* Headings jumped to from the floating navbar land below it, not under it. */
-  .section-title {
+  /* Sections jumped to from the floating navbar land below it, not under it. */
+  .section {
     scroll-margin-top: var(--nav-clearance);
   }
 
@@ -429,14 +429,20 @@
     margin-top: 5rem;
   }
 
-  /* Like the intro, Projects fills the screen, so a navbar jump shows it alone with Experience below the fold.
-     Activity and Contact share the last screen as one block (the navbar's Contact jumps to Activity): together
-     they fill it, so scrolling reads them back to back and the jump always has room to land. The block's first
-     margin collapses through it, so the height counts from Activity's heading. Short content keeps its size; the
-     space goes underneath. */
-  .section:has(> #projects),
+  /* Like the intro, Projects fills the screen below the navbar, its content centred when shorter, so a navbar jump
+     shows it alone with Experience below the fold. Activity and Contact share the last screen as one block (the
+     navbar's Contact jumps to Activity): together they fill it, so scrolling reads them back to back and the jump
+     always has room to land. The block's first margin collapses through it, so the height counts from Activity's
+     top. Taller content keeps its size and simply starts at the top. */
+  .section.is-fill,
   .last-screen {
     min-height: calc(100svh - var(--nav-clearance));
+  }
+
+  .section.is-fill {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .section-title {
@@ -596,7 +602,6 @@
   }
 
   .mark-stop,
-  .mark-bar,
   .mark-joint {
     fill: currentColor;
   }
@@ -613,8 +618,17 @@
     opacity: 0;
   }
 
-  .mark-bar {
-    transition: transform 600ms var(--ease-out);
+  .mark-wave {
+    fill: currentColor;
+  }
+
+  .mark-wave.is-second {
+    fill-opacity: 0.45;
+  }
+
+  .mark-playhead {
+    fill: var(--color-blue);
+    opacity: 0;
   }
 
   .mark-hand {
@@ -643,10 +657,6 @@
     color: var(--color-blue);
   }
 
-  .project-row:has(.project-name:focus-visible) .mark-bar {
-    transform: translateX(var(--shift));
-  }
-
   .project-row:has(.project-name:focus-visible) .mark-hand {
     opacity: 0;
   }
@@ -660,10 +670,6 @@
       color: var(--color-blue);
     }
 
-    .project-row:hover .mark-bar {
-      transform: translateX(var(--shift));
-    }
-
     .project-row:hover .mark-hand {
       opacity: 0;
     }
@@ -673,9 +679,11 @@
     }
   }
 
-  /* The Int mark shows OPERATOR_BEATS (5) beats, one --beat each; mark-beat's 20% window is that 1/5. */
+  /* The Int mark shows OPERATOR_BEATS (5) beats, one --beat each; mark-beat's 20% window is that 1/5. The
+     waveform's playhead crosses in one --sweep, lighting each bar as it passes (--at is the bar's share of it). */
   .project-mark {
     --beat: 900ms;
+    --sweep: 2.4s;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -687,6 +695,15 @@
       animation: mark-beat calc(var(--beat) * 5) linear infinite;
       animation-delay: calc(var(--i) * var(--beat));
     }
+
+    .project-row:has(.project-name:focus-visible) .mark-playhead {
+      animation: mark-sweep var(--sweep) linear infinite;
+    }
+
+    .project-row:has(.project-name:focus-visible) .mark-wave {
+      animation: mark-lit var(--sweep) linear infinite;
+      animation-delay: calc(var(--sweep) * var(--at));
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -697,6 +714,15 @@
     .project-row:hover .mark-beat {
       animation: mark-beat calc(var(--beat) * 5) linear infinite;
       animation-delay: calc(var(--i) * var(--beat));
+    }
+
+    .project-row:hover .mark-playhead {
+      animation: mark-sweep var(--sweep) linear infinite;
+    }
+
+    .project-row:hover .mark-wave {
+      animation: mark-lit var(--sweep) linear infinite;
+      animation-delay: calc(var(--sweep) * var(--at));
     }
   }
 
@@ -712,6 +738,29 @@
     100% {
       opacity: 0;
       transform: translateX(var(--run));
+    }
+  }
+
+  @keyframes mark-sweep {
+    0% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(var(--run));
+    }
+  }
+
+  /* A bar the playhead has just passed reads at full strength, then settles back. */
+  @keyframes mark-lit {
+    0%,
+    60% {
+      fill: var(--color-blue);
+      fill-opacity: 1;
     }
   }
 
@@ -834,6 +883,12 @@
 
   .detail-text p + p {
     margin-top: 0.875rem;
+  }
+
+  /* The hosted app, under the title; inline-block so the body's block spacing applies to it. */
+  .detail-live {
+    display: inline-block;
+    font-weight: 500;
   }
 
   .detail-label {
@@ -1125,7 +1180,7 @@
   /* ---------- Featured project demo ---------- */
 
   /* A live diagram in each featured pop-up, drawn from the repo's code: requests travelling an API's layers,
-     the repo's sorts on its own arrays, or the recorded hand poses read gesture by gesture. It shares the
+     an Int through its overloaded operators, or the recorded hand poses read gesture by gesture. It shares the
      replay's caption and Pause/Play/Replay control. Stops run down on phones and across from 40rem. */
   .demo-screen {
     display: flex;
@@ -1370,56 +1425,12 @@
     animation: demo-in var(--t-fast) var(--ease-out);
   }
 
-  .demo-bars {
-    position: relative;
-    height: 7.5rem;
-  }
-
-  .demo-bar {
-    position: absolute;
-    bottom: 0;
-    left: calc(var(--slot) * 100% / var(--bars));
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.375rem;
-    width: calc(100% / var(--bars));
-    height: 100%;
-  }
-
-  .demo-bar-fill {
-    width: 56%;
-    max-width: 3.5rem;
-    height: calc(var(--height) * (100% - 1.5rem));
-    border-radius: 0.25rem 0.25rem 0.125rem 0.125rem;
-    background: var(--color-line-strong);
-    /* Keeps two bars apart while they pass each other in a swap. */
-    box-shadow: 0 0 0 2px var(--color-panel);
-    transition: background-color var(--t-fast) var(--ease-out);
-  }
-
-  .demo-bar-value {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--color-ink-3);
-  }
-
-  .demo-bar.is-comparing .demo-bar-fill {
-    background: var(--color-blue);
-  }
-
-  .demo-bar.is-comparing .demo-bar-value {
-    color: var(--color-ink);
-  }
-
-  /* Selection sort's running minimum. */
-  .demo-bar.is-marked .demo-bar-fill {
-    background: color-mix(in oklab, var(--color-blue) 55%, var(--color-paper));
-  }
-
-  .demo-bar.is-settled .demo-bar-fill {
-    background: color-mix(in oklab, var(--color-blue) 28%, var(--color-paper));
+  /* A still of the running app, for a project shown rather than animated. */
+  .demo-still {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
   }
 
   /* The hand sits above the readings on phones and beside them from 40rem. */

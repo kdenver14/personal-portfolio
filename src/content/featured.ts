@@ -1,8 +1,36 @@
 import type { FeaturedProject } from "@/domain/datasheet";
 import { GITHUB_URL } from "./profile";
 
-/** The repositories pinned on github.com/kdenver14, in pinned order. Star counts as of October 2026. */
+/** The featured repositories, in the owner's order: the thesis first. Star counts as of October 2026. */
 export const FEATURED: readonly FeaturedProject[] = [
+  {
+    id: "hr-analysis",
+    repo: "Thesis-Emotion-and-Sentiment-Analysis-for-HR",
+    name: "HR Sentiment Analysis",
+    status: "complete",
+    summary: "Emotion and sentiment for every line of an HR video.",
+    overview: [
+      "Our BS Computer Science thesis, built by a team of four. Upload a recorded HR interview or meeting, and every spoken line comes back labeled with one of 7 emotions and one of 3 sentiments, read from the face, the voice and the words together.",
+      "Whisper writes the transcript and pyannote works out who is talking. The model comes from Andreas Trolle's ai-video-sentiment-model (MIT); we trained it on MELD and built the HR system around it: a dashboard, session pages, quarterly reports, and Staff, Manager and Director accounts with a 6-digit email code at login.",
+    ],
+    facts: [
+      { label: "Web app", value: "Next.js 15 (T3 Stack), Prisma, SQLite" },
+      { label: "Uploads", value: "Straight from the browser to Cloudflare R2, deleted once analysed" },
+      { label: "Inference", value: "Python server: ffmpeg, Whisper, pyannote, PyTorch 2.5" },
+      { label: "Model", value: "BERT, R3D-18 and an audio CNN, fused; by Andreas Trolle (MIT)" },
+      { label: "Emotion, 7 classes", value: "50.92% accuracy on MELD's 2,610 test lines" },
+      { label: "Sentiment, 3 classes", value: "66.78% accuracy" },
+      { label: "Team", value: "4" },
+    ],
+    tags: ["TypeScript", "Next.js", "Python", "PyTorch", "Prisma"],
+    demo: {
+      kind: "analysis",
+      description:
+        "The running app's dashboard, with sample data: sessions analysed, the sentiment split, the top emotions and the 30-day emotion trend.",
+      screenshot: { src: "/hr-dashboard.jpg", width: 1920, height: 1080 },
+    },
+    liveUrl: "https://hr-analysis.tailcbe27e.ts.net/",
+  },
   {
     id: "uptime-monitor",
     repo: "uptime-monitor",
@@ -84,52 +112,6 @@ export const FEATURED: readonly FeaturedProject[] = [
         { gesture: "point", mode: "CLICK", action: "move cursor" },
         { gesture: "pinch", mode: "CLICK", action: "click" },
       ],
-    },
-  },
-  {
-    id: "dsa",
-    repo: "Data-Structure-and-Algorithms-implementation-",
-    name: "DSA implementations",
-    status: "complete",
-    summary: "Linked lists to heaps, written by hand in C++.",
-    overview: [
-      "My reviewer for data structures and algorithms: each one written by hand in C++, most with a diagram alongside.",
-      "Eight topics, from singly and doubly linked lists, stacks, queues and hash tables to heaps, graphs and binary-tree traversals, plus five sorts and 11 interview problems such as two-sum and reversing a linked list.",
-    ],
-    facts: [
-      { label: "Topics", value: "8, from linked lists to graphs" },
-      { label: "Sorts", value: "Bubble, selection, insertion, merge, quick" },
-      { label: "Interview problems", value: "11" },
-      { label: "Source files", value: "31 .cpp" },
-    ],
-    tags: ["C++", "Data structures", "Algorithms"],
-    demo: {
-      kind: "sort",
-      description:
-        "Bubble sort, then selection sort, on the array in each file's main: {6, 4, 2, 5, 1, 3}. Compared bars turn blue, swaps slide into place, and settled bars fade. Each ends on the line its program prints.",
-      runs: [
-        { algorithm: "bubble", file: "bubbleSort.cpp", values: [6, 4, 2, 5, 1, 3] },
-        { algorithm: "selection", file: "selectionSort.cpp", values: [6, 4, 2, 5, 1, 3] },
-      ],
-    },
-    listing: {
-      caption: "reverseLinkedList.cpp",
-      language: "cpp",
-      href: `${GITHUB_URL}/Data-Structure-and-Algorithms-implementation-/blob/HEAD/LinkedList/singly_linkedList/interviews/reverseLinkedList.cpp`,
-      source: `void reverseLinkedList(){
-    Node* previous = nullptr;
-    Node* current = head;
-    Node* next = nullptr;
-    tail = head;
-
-    while(current){
-        next = current->next;
-        current->next = previous;
-        previous = current;
-        current = next;
-    }
-    head = previous;
-}`,
     },
   },
   {

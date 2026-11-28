@@ -1,10 +1,10 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode, SortRun } from "@/domain/datasheet";
+import Image from "next/image";
+import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode } from "@/domain/datasheet";
 import { type OperatorFrame, demoDuration, gestureAt, modeBefore, operatorsAt, pipelineAt } from "@/lib/demo";
 import { HAND_CONNECTIONS, type HandPoses, lerpPose, project, type Point } from "@/lib/landmarks";
-import { sortAt } from "@/lib/sort";
 import { useProjectOpen } from "./project-dialog";
 import { CONTROL_LABEL, usePlayback } from "./use-playback";
 
@@ -150,41 +150,6 @@ function PipelineScreen({ demo, ms }: { demo: PipelineDemo; ms: number }) {
   );
 }
 
-function SortScreen({ runs, ms }: { runs: readonly SortRun[]; ms: number }) {
-  const frame = sortAt(runs, ms);
-  const run = runs[frame.run];
-  if (!run) {
-    return null;
-  }
-  const tallest = Math.max(...run.values);
-  const state = (bar: number) =>
-    frame.comparing.includes(bar) ? " is-comparing" : frame.marked === bar ? " is-marked" : frame.settled.includes(bar) ? " is-settled" : "";
-  return (
-    <div className="demo-screen">
-      <p className="demo-head-line">
-        <code>{run.file}</code>
-        <code className="demo-detail">{`{${run.values.join(", ")}}`}</code>
-      </p>
-      <div className="demo-bars" style={{ "--bars": String(run.values.length) } as CSSVars}>
-        {run.values.map((value, bar) => (
-          <span
-            key={bar}
-            className={`demo-bar${state(bar)}`}
-            style={{ "--slot": String(frame.slots[bar] ?? bar), "--height": String(value / tallest) } as CSSVars}
-          >
-            <span className="demo-bar-fill" />
-            <span className="demo-bar-value tabular">{value}</span>
-          </span>
-        ))}
-      </div>
-      <p className="demo-foot">
-        {frame.done ? <span className="demo-muted">prints</span> : null}
-        <code className={frame.done ? "" : "demo-detail"}>{frame.caption}</code>
-      </p>
-    </div>
-  );
-}
-
 type OperatorsDemo = Extract<Demo, { kind: "operators" }>;
 
 /** The heap pointers as main names them: ptr1, ptr2, … */
@@ -294,8 +259,9 @@ function DemoScreen({ demo, hand, ms }: DemoProps & { ms: number }) {
   switch (demo.kind) {
     case "pipeline":
       return <PipelineScreen demo={demo} ms={ms} />;
-    case "sort":
-      return <SortScreen runs={demo.runs} ms={ms} />;
+    case "analysis":
+      // Shown as a still by DemoFigure, never played.
+      return null;
     case "operators":
       return <OperatorsScreen demo={demo} ms={ms} />;
     case "gesture":
@@ -328,5 +294,17 @@ function DemoPlayer({ demo, hand, autoplay }: DemoProps & { autoplay: boolean })
 /** A featured project's live diagram: plays from the top each time its pop-up opens, still on the last frame otherwise. */
 export function DemoFigure({ id, demo, hand }: DemoProps & { id: string }) {
   const open = useProjectOpen(id);
+  if (demo.kind === "analysis") {
+    const { src, width, height } = demo.screenshot;
+    // The caption carries the description, so the image itself stays silent.
+    return (
+      <figure className="replay demo">
+        <Image className="demo-still" src={src} width={width} height={height} alt="" unoptimized />
+        <figcaption className="replay-caption">
+          <span>{demo.description}</span>
+        </figcaption>
+      </figure>
+    );
+  }
   return <DemoPlayer key={open ? "open" : "closed"} demo={demo} hand={hand} autoplay={open} />;
 }

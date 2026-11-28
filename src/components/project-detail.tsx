@@ -5,6 +5,7 @@ import { repoUrl } from "@/lib/format";
 import { handPoses, parseGestureFile } from "@/lib/landmarks";
 import { CodeListing } from "./code-listing";
 import { GestureFigure } from "./gesture-figure";
+import { LinkArrow } from "./link-arrow";
 import { DemoFigure } from "./live-demo";
 import { ProjectStatus, TagList } from "./project-meta";
 import { ProjectVideoFigure } from "./project-video";
@@ -38,6 +39,12 @@ export function ProjectDetail({ project }: { project: FeaturedProject }) {
         </h2>
         <ProjectStatus project={project} />
       </header>
+      {project.liveUrl ? (
+        <a className="detail-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+          Try it live
+          <LinkArrow />
+        </a>
+      ) : null}
       {project.video ? <ProjectVideoFigure video={project.video} /> : null}
       <div className="detail-text">
         {project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

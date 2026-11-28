@@ -19,7 +19,7 @@ export function MoreProjects() {
     <>
       <details className="more-fold">
         <summary className="more-toggle">
-          <span className="more-toggle-closed">View {MORE.length} more projects</span>
+          <span className="more-toggle-closed">View more projects</span>
           <span className="more-toggle-open">View fewer projects</span>
           <svg className="more-chevron" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M3 4.5 6 7.5 9 4.5" />

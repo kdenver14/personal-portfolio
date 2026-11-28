@@ -5,6 +5,7 @@ import type { Project, ProjectStatus } from "@/domain/datasheet";
  * which has a replay. Everything else is one link away on GitHub.
  */
 export const PROJECTS: readonly Project[] = [
+  { repo: "Thesis-Emotion-and-Sentiment-Analysis-for-HR", name: "HR Sentiment Analysis", function: "Emotion and sentiment for every line of an HR video", language: "TypeScript" },
   { repo: "uptime-monitor", name: "uptime-monitor", function: "Website uptime monitor, in development", language: "TypeScript" },
   { repo: "Hand-Gesture-Control-Keras-Project", name: "Hand Gesture Control", function: "Gesture-driven mouse, volume and drawing", language: "Python" },
   { repo: "Express-Full", name: "Express-Full", function: "Movie watchlist REST API with JWT auth, without AI", language: "TypeScript" },

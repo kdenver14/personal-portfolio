@@ -70,6 +70,8 @@ export interface FeaturedProject {
   tags: readonly string[];
   /** The animated mini demo in the project's pop-up. */
   demo: Demo;
+  /** Where the project is hosted, for visitors to try. */
+  liveUrl?: string;
   video?: ProjectVideo;
   listing?: Listing;
 }
@@ -174,13 +176,11 @@ export interface CheckSample {
   readonly failure?: string;
 }
 
-export type SortAlgorithm = "bubble" | "selection";
-
-/** One sort from the repo, on the array in its own main(). */
-export interface SortRun {
-  readonly algorithm: SortAlgorithm;
-  readonly file: string;
-  readonly values: readonly number[];
+/** A still image of a project, with its pixel size so the page reserves the space before it loads. */
+export interface ProjectImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export type GestureMode = "DRAW" | "VOLUME" | "CLICK";
@@ -228,7 +228,11 @@ export type Demo =
       readonly monitor: { readonly url: string; readonly interval: number };
       readonly checks: readonly CheckSample[];
     })
-  | (DemoBase & { readonly kind: "sort"; readonly runs: readonly SortRun[] })
+  | (DemoBase & {
+      readonly kind: "analysis";
+      /** A still of the running app, shown in place of an animation; the description is its caption. */
+      readonly screenshot: ProjectImage;
+    })
   | (DemoBase & {
       readonly kind: "operators";
       readonly a: number;

@@ -24,7 +24,7 @@ export default function Home() {
       <div className="page">
       <main>
         <Intro />
-        <Section id="projects" title="Projects">
+        <Section id="projects" title="Projects" fill>
           <ul className="project-list">
             {FEATURED.map((project) => <ProjectRow key={project.id} project={project} />)}
           </ul>

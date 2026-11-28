@@ -156,6 +156,21 @@ export const REPLAYS: readonly Replay[] = [
       { note: "Z pressed: clicking stops" },
     ],
   },
+  {
+    id: "dsa",
+    repo: "Data-Structure-and-Algorithms-implementation-",
+    kind: "terminal",
+    title: "Sorting/Basic Sorts",
+    description:
+      "Bubble sort, then selection sort, each compiled and run on the array in its own main: {6, 4, 2, 5, 1, 3}. Both print it sorted.",
+    steps: [
+      { cmd: "g++ bubbleSort.cpp -o bubbleSort && ./bubbleSort" },
+      { out: "1 2 3 4 5 6", tone: "ok" },
+      { wait: SECOND },
+      { cmd: "g++ selectionSort.cpp -o selectionSort && ./selectionSort" },
+      { out: "1 2 3 4 5 6", tone: "ok" },
+    ],
+  },
 ];
 
 /** The replay for a More project; every one has a replay, so a missing one fails the build. */
