@@ -278,7 +278,8 @@ function DemoPlayer({ demo, hand, autoplay }: PlayerProps & { autoplay: boolean 
         <DemoScreen demo={demo} hand={hand} ms={ms} />
       </div>
       <figcaption className="replay-caption">
-        <span>
+        {/* Only the pipeline's caption stays on screen: it says which stops aren't built yet and that the values are samples. */}
+        <span className={demo.kind === "pipeline" ? undefined : "sr-only"}>
           {demo.description} <span className="replay-note">Animated from the repo&apos;s code.</span>
         </span>
         <button type="button" className="replay-control" onClick={toggle}>

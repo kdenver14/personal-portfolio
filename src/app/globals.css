@@ -1138,6 +1138,8 @@
 
   .replay-control {
     flex: none;
+    /* Stays on the right when the caption beside it is hidden from view. */
+    margin-left: auto;
     padding: 0.3rem 0.75rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
