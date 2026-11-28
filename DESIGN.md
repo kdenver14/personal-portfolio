@@ -336,7 +336,7 @@ A single line of 18 monochrome logos for the main technologies, sliding right to
 - **Reduced motion:** the strip stops, loses the mask and wraps as a static grid of logos.
 
 ### Demo Video
-HR Sentiment Analysis has one (2026-11-28): a one-minute tour of the app with sample data (`public/videos/hr-sentiment-analysis.mp4`, 1920 by 1080, about 7 MB, set to music), with its title frame as the poster. It takes the place of a live diagram. It sits under "Try it live", at full width, with the 14px radius and a Panel fill before load. It has native controls and never autoplays. A visible Slate caption sits 0.625rem below it as the text alternative.
+HR Sentiment Analysis has one (2026-11-28): a one-minute tour of the app with sample data (`public/videos/hr-sentiment-analysis.mp4`, 1920 by 1080, about 7 MB, set to music), with its title frame as the poster. It takes the place of a live diagram. It leads the dialog at full width, with the 14px radius and a Panel fill before load. It has native controls and never autoplays. A visible Slate caption sits 0.625rem below it as the text alternative.
 
 ### Live Diagram
 Each featured pop-up shows its project working, animated from the repo's code. The owner picked this quiet diagram over a terminal or a code walk-through (2026-10-22). It is a Panel block (12px radius, 1.125rem by 1.25rem padding) under the overview. Timelines are pure functions of time in `src/lib/demo.ts`, and the data lives on each project in `featured.ts`. HR Sentiment Analysis has no live diagram; its Demo Video shows the app instead.

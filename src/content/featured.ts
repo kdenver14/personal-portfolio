@@ -23,7 +23,6 @@ export const FEATURED: readonly FeaturedProject[] = [
       description:
         "A one-minute tour of the app with sample data: a session's transcript labeled line by line, the emotion and sentiment summary, searching the transcript, matching meeting speakers to employees, the employee and team dashboards, this month against last month, PDF and CSV export, and the quarterly report.",
     },
-    liveUrl: "https://hr-analysis.tailcbe27e.ts.net/",
   },
   {
     id: "uptime-monitor",
