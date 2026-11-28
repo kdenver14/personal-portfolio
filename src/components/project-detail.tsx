@@ -52,10 +52,12 @@ export function ProjectDetail({ project }: { project: FeaturedProject }) {
       <DemoFigure id={project.id} demo={project.demo} hand={project.demo.kind === "gesture" ? HAND : null} />
       {project.id === GESTURE_PROJECT_ID ? <GestureFigure /> : null}
       {project.listing ? <CodeListing listing={project.listing} /> : null}
-      <section>
-        <h3 className="detail-label">Details</h3>
-        <Facts facts={project.facts} />
-      </section>
+      {project.facts.length > 0 ? (
+        <section>
+          <h3 className="detail-label">Details</h3>
+          <Facts facts={project.facts} />
+        </section>
+      ) : null}
       <footer className="detail-foot">
         <TagList tags={project.tags} />
         <a href={repoUrl(OWNER, project.repo)} target="_blank" rel="noopener noreferrer">

@@ -1756,7 +1756,7 @@
   /* Under the bio: where I study, what I'm open to and my local time, the first things someone hiring looks for
      and nowhere else on the page. Part of the page rather than a card: three columns under one hairline, like the
      lists, stacked on a phone. */
-  .facts {
+  .intro-facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem 1.5rem;
@@ -1803,7 +1803,7 @@
   }
 
   @media (max-width: 39.99rem) {
-    .facts {
+    .intro-facts {
       grid-template-columns: minmax(0, 1fr);
     }
   }

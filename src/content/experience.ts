@@ -3,7 +3,7 @@ import type { Role } from "@/domain/datasheet";
 /** From the owner's LinkedIn, newest first. LinkedIn lists the LOOP Marketers work twice with one description; it is shown once. */
 export const EXPERIENCE: readonly Role[] = [
   {
-    title: "Software Developer (Automation Project)",
+    title: "Software Developer",
     company: "LOOP Marketers",
     terms: ["Freelance", "Remote"],
     start: "2026-01",

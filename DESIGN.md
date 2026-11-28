@@ -318,7 +318,7 @@ A native modal `<dialog>` opened from the URL hash. A direct link opens it, and 
 - the Graphite overview;
 - the Live Diagram, with its caption and Pause/Play/Replay control (HR Sentiment Analysis has its video instead);
 - the gesture panels or the code listing;
-- Details (Facts);
+- Details (Facts), when the project has any (the thesis has none, by the owner's choice on 2026-11-28);
 - the foot: tags on the left and "Source on GitHub" on the right, under a hairline.
 
 ### Facts (Details)

@@ -12,15 +12,7 @@ export const FEATURED: readonly FeaturedProject[] = [
     overview: [
       "Our BS Computer Science thesis, built by a team of four. Upload a recorded HR interview or meeting, and every spoken line comes back labeled with one of 7 emotions and one of 3 sentiments, read from the face, the voice and the words together.",
     ],
-    facts: [
-      { label: "Web app", value: "Next.js 15 (T3 Stack), Prisma, SQLite" },
-      { label: "Uploads", value: "Straight from the browser to Cloudflare R2, deleted once analysed" },
-      { label: "Inference", value: "Python server: ffmpeg, Whisper, pyannote, PyTorch 2.5" },
-      { label: "Model", value: "BERT, R3D-18 and an audio CNN, fused; by Andreas Trolle (MIT)" },
-      { label: "Emotion, 7 classes", value: "50.92% accuracy on MELD's 2,610 test lines" },
-      { label: "Sentiment, 3 classes", value: "66.78% accuracy" },
-      { label: "Team", value: "4" },
-    ],
+    facts: [],
     tags: ["TypeScript", "Next.js", "Python", "PyTorch", "Prisma"],
     demo: { kind: "analysis" },
     video: {
