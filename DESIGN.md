@@ -90,7 +90,6 @@ spacing:
   project-row: "1.125rem 0.75rem"
   dialog-block-gap: "1.75rem"
   list-row: "0.75rem"
-  fact-row: "0.625rem"
   footer-top: "6rem"
 components:
   link:
@@ -147,13 +146,6 @@ components:
   dialog-title:
     textColor: "{colors.ink}"
     typography: "{typography.headline}"
-  detail-label:
-    textColor: "{colors.ink-3}"
-    typography: "{typography.label}"
-  fact:
-    textColor: "{colors.ink}"
-    typography: "{typography.body-list}"
-    padding: "0.625rem 0"
   tech-strip:
     textColor: "{colors.ink-3}"
     size: "1.75rem"
@@ -190,7 +182,7 @@ components:
 
 One narrow column on a cool near-white with a faint blue cast, about 640px, read top to bottom like a well-made personal page. It runs name, role line and short bio, a facts card (studying, open to, local time), four project rows (the thesis first) with seven more repos folded under them, experience, a Technologies section that opens with a sliding strip of logos and then lists every technology, the longest contribution streak, and how to reach them. Instrument Serif at 400 carries the voice moments: the 40px name, project names and dialog titles. Instrument Sans carries everything else at small, even sizes. JetBrains Mono appears only where the content is literally code or a file name.
 
-The owner's standing steer governs every surface: "not too bold, professionalism with taste". The page stays a summary. Each featured project is a hairline row: a serif name (with its status beside it while unfinished), one short line, and a small drawing of its demo. The row opens a native dialog keyed to the URL hash, and the full story lives there. That story is the overview, a live diagram of the project working, gesture data or a code listing, a Details list and the source link. Whitespace groups the page. Hairlines appear only in lists: Projects with its More projects fold, Contact, the dialog's Details, the dialog foot and the footer.
+The owner's standing steer governs every surface: "not too bold, professionalism with taste". The page stays a summary. Each featured project is a hairline row: a serif name (with its status beside it while unfinished), one short line, and a small drawing of its demo. The row opens a native dialog keyed to the URL hash, and the full story lives there. That story is the overview, a live diagram of the project working, gesture data or a code listing, and the source link. Whitespace groups the page. Hairlines appear only in lists: Projects with its More projects fold, Contact, the dialog foot and the footer.
 
 The owner retired the DIP-8 chip on 2026-10-23 after three redesigns. Its place under the tech strip went briefly to a "How I write code" block (rejected: no visual) and then a dot globe (rejected: "just a globe", no facts). What the owner liked in the chip was a visual whose parts are facts about them. An ID badge on a swinging strap followed and was rejected too: the owner had to wait for it to stop moving to read it. Then three parody formats (a food label, a receipt, an index card with a stamp) were rejected as corny. "At a glance", a summary panel with a code-share bar, came next and was dropped the same day for repeating the page: the availability line, the projects, the pull request, the streak and the links all appear elsewhere. A language line (home and four languages as transit stops) followed, then lost its notes to the Technologies section. On 2026-10-24 the owner asked what a large company's recruiter wants, and the slot became a facts card: where they study, what they're open to, and their local time. The intro's Email/GitHub/LinkedIn row went too, since Contact carries them. Rules for this slot: only facts found nowhere else on the page, readable at load, in plain copy that would work on a résumé. Light only, by design (`color-scheme: light`).
 
@@ -214,8 +206,8 @@ A grey-ink palette on a cool near-white with a faint blue cast, the owner's "not
 - **Paper** (`paper`): the page, the dialog surface, the Close pill, the live diagram's empty stops and method chip, and the theme colour.
 - **Ink** (`ink`): the name, project names and dialog titles, links, the facts card's values, code, and text selection (ink background, paper text). At 40% it is the dialog backdrop.
 - **Graphite** (`ink-2`): the role line, bio, project lines, project and dialog meta and tags, the tech strip, dialog overview text, the contact line, captions inside panels, the facts card's details, code-listing line numbers and comments, and gesture labels.
-- **Slate** (`ink-3`): section titles, the facts card's labels, the dialog sub-heading ("Details"), fact labels, the strip's logos, the arrows on More projects rows, the footer, and captions on Paper.
-- **Hairline** (`line`): the rule above the intro facts, row rules in Projects, More projects, Contact and Details, the rule above the dialog foot, the footer's top rule and the Close pill's resting border.
+- **Slate** (`ink-3`): section titles, the facts card's labels, the strip's logos, the arrows on More projects rows, the footer, and captions on Paper.
+- **Hairline** (`line`): the rule above the intro facts, row rules in Projects, More projects and Contact, the rule above the dialog foot, the footer's top rule and the Close pill's resting border.
 - **Hairline Strong** (`line-strong`): resting link underlines, the live diagram's line and resting stops, the tech strip's dot separators and the Close pill's hover border.
 - **Panel** (`panel`): the live diagram and code panels, the placeholder fill of a demo video, and the tint of a hovered list row (Projects, More projects, the "View more" toggle, Contact).
 - **Panel Hover** (`panel-hover`): the navbar link for the section in view, and nothing else.
@@ -239,12 +231,12 @@ A grey-ink palette on a cool near-white with a faint blue cast, the owner's "not
 - **Title** (Serif 400, 1.375rem, line-height 1.15): project names in the Projects rows.
 - **Body** (Sans 400, 1rem, line-height 1.65): bio, dialog overview, contact line. Contact's email row ends in a Copy pill (Hairline Strong border on Paper, Sans 500 0.8125rem). After a copy it reads "Copied" in Signal Blue for 1.6s. The 40rem column holds lines near 75ch.
 - **Summary** (Sans 400, 1rem, line-height 1.55): the one short line in a project row.
-- **Body List** (Sans 400, 0.9375rem, line-height 1.5): More projects rows (names at 500), Details facts (line-height 1.45) and the tech strip.
+- **Body List** (Sans 400, 0.9375rem, line-height 1.5): More projects rows (names at 500) and the tech strip.
 - **Label** (Sans 500, 0.875rem, line-height 1.4, Slate, sentence case): section titles and dialog sub-headings. These are real headings, not kickers over another heading. The Close pill uses the same size and weight in Ink.
 - **Small** (Sans 400, 0.875rem): project meta, status, and tags in the dialog foot.
-- **Caption** (Sans 400, 0.8125rem, line-height 1.5): panel captions (centred, Graphite), the video caption (Slate), fact labels, live-diagram stops and the footer.
+- **Caption** (Sans 400, 0.8125rem, line-height 1.5): panel captions (centred, Graphite), the video caption (Slate), live-diagram stops and the footer.
 - **Micro** (Sans 400, 0.75rem): pin sublabels, gesture labels, code inside panel captions.
-- **Mono** (400, 0.8125rem, line-height 1.7): code listings, file names and code values in Details.
+- **Mono** (400, 0.8125rem, line-height 1.7): code listings and file names.
 
 ### Named Rules
 **The Serif Names Rule.** Instrument Serif sets names only: the person, a project name and a dialog title. It is always weight 400, and only the serif goes above 1rem. Sans text stays between 0.75rem and 1rem, and its emphasis comes from weight (500 for links, labels and list names) and from moving between Ink, Graphite and Slate.
@@ -264,9 +256,9 @@ The project dialog is up to 44rem wide (always 1rem clear of each viewport edge)
 No project shows a year, by the owner's choice on 2026-10-25. Featured rows put the name and line left and the demo drawing right; More projects rows put the name left and an arrow right. The breakpoints are 40rem (dialog sheet, live-diagram stops from down to across, gesture panels from three to five across, project drawings from 5.5rem to 4.25rem wide, More projects rows from two lines to 11rem name, description and arrow) and 48rem (page-top and section spacing).
 
 ### Named Rules
-**The Space Groups Rule.** Group with whitespace and the panel fill. Hairlines are for lists only: the intro facts, the Projects, More projects and Contact rows, the Details facts, the rule above the dialog foot and the footer. Never put dividers between sections.
+**The Space Groups Rule.** Group with whitespace and the panel fill. Hairlines are for lists only: the intro facts, the Projects, More projects and Contact rows, the rule above the dialog foot and the footer. Never put dividers between sections.
 
-**The Summary And Story Rule.** The page carries a summary of each project. The full story (media, overview, live diagram, figures, facts and source) lives in that project's dialog, reachable by URL hash.
+**The Summary And Story Rule.** The page carries a summary of each project. The full story (media, overview, live diagram, figures and source) lives in that project's dialog, reachable by URL hash.
 
 ## Elevation & Depth
 
@@ -318,11 +310,7 @@ A native modal `<dialog>` opened from the URL hash. A direct link opens it, and 
 - the Graphite overview;
 - the Live Diagram, with its caption and Pause/Play/Replay control (HR Sentiment Analysis has its video instead);
 - the gesture panels or the code listing;
-- Details (Facts), when the project has any (the thesis has none, by the owner's choice on 2026-11-28);
 - the foot: tags on the left and "Source on GitHub" on the right, under a hairline.
-
-### Facts (Details)
-A hairline definition list. There is a top rule on the list, then each fact has a 1px Hairline bottom rule and 0.625rem vertical padding. The Slate Caption label sits over the Ink value. Code values are Mono at 0.8125rem and break anywhere. The tight padding is deliberate list density.
 
 ### Tags
 Plain text in Graphite, 0.875rem in the dialog foot. Featured rows carry no tags; they live in the dialog. Middle dots trail each tag, so a wrapped line never starts with a dot. There are no boxes, pills or fills.

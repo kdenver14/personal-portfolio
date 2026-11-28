@@ -12,7 +12,6 @@ export const FEATURED: readonly FeaturedProject[] = [
     overview: [
       "Our BS Computer Science thesis, built by a team of four. Upload a recorded HR interview or meeting, and every spoken line comes back labeled with one of 7 emotions and one of 3 sentiments, read from the face, the voice and the words together.",
     ],
-    facts: [],
     tags: ["TypeScript", "Next.js", "Python", "PyTorch", "Prisma"],
     demo: { kind: "analysis" },
     video: {
@@ -33,15 +32,6 @@ export const FEATURED: readonly FeaturedProject[] = [
     overview: [
       "A backend that watches websites and reports whether they're up, like UptimeRobot, built from scratch without AI to practise junior backend work.",
       "Monitor CRUD runs through routes, controllers, services and repositories, with Zod validation and PostgreSQL in Docker. A checker that records status codes and response times is written but not pushed yet; a BullMQ worker, scheduling and alerts come next.",
-    ],
-    facts: [
-      { label: "Stack", value: "Express 5.2, TypeScript 7 (strict, ESM)" },
-      { label: "Database", value: "PostgreSQL 16 in Docker Compose" },
-      { label: "ORM", value: "Prisma 8 RC" },
-      { label: "Validation", value: "Zod 4: http(s) URLs, interval of at least 30 s" },
-      { label: "Check result", value: "isUp, statusCode, responseTime, errorMessage", code: true },
-      { label: "Next", value: "Redis + BullMQ worker, scheduling, alerts" },
-      { label: "AI assistance", value: "None" },
     ],
     tags: ["TypeScript", "Express 5", "Prisma", "PostgreSQL", "Docker"],
     demo: {
@@ -83,13 +73,6 @@ export const FEATURED: readonly FeaturedProject[] = [
       "Turn your hand into a mouse and a paintbrush. MediaPipe finds 21 landmarks per frame, a small Keras network sorts the pose into one of five gestures, and a mode state machine decides whether that means draw, volume or click.",
       "Built with three collaborators. With no trained model on disk it falls back to rule-based detection, so it runs without training. macOS only for now: volume goes through osascript.",
     ],
-    facts: [
-      { label: "Gestures", value: "5, with 200 training samples each" },
-      { label: "Classifier", value: "Dense 128 → 64 → 5" },
-      { label: "Mode switch", value: "10-frame hold, 2 s cooldown" },
-      { label: "Cursor smoothing", value: "7-frame moving average" },
-      { label: "GitHub stars", value: "17" },
-    ],
     tags: ["Python", "MediaPipe", "Keras", "OpenCV"],
     demo: {
       kind: "gesture",
@@ -116,11 +99,6 @@ export const FEATURED: readonly FeaturedProject[] = [
     overview: [
       "One of my first C++ repos: a custom Int that behaves like the primitive int.",
       "Every arithmetic, comparison, compound-assignment and stream operator is overloaded, division by zero throws, and a variadic template frees several heap Ints in one call.",
-    ],
-    facts: [
-      { label: "Operators", value: "18 overloaded" },
-      { label: "Division by zero", value: "throws std::runtime_error", code: true },
-      { label: "GitHub stars", value: "2" },
     ],
     tags: ["C++", "Operator overloading", "Variadic templates"],
     demo: {

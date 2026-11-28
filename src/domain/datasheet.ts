@@ -1,12 +1,5 @@
 export type ProjectStatus = "active" | "preview" | "complete";
 
-export interface Fact {
-  label: string;
-  value: string;
-  /** Set when the value is source code (an identifier, decorator or type), so it renders in mono. */
-  code?: true;
-}
-
 /** Languages the code blocks can show; each has its own comment marker. */
 export type CodeLanguage = "python" | "cpp";
 
@@ -66,7 +59,6 @@ export interface FeaturedProject {
   summary: string;
   /** Full description, shown when the project is opened. */
   overview: readonly string[];
-  facts: readonly Fact[];
   tags: readonly string[];
   /** The mini demo in the project's pop-up, animated from the repo's code (`analysis` shows the video instead). */
   demo: Demo;
