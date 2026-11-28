@@ -316,7 +316,7 @@ A native modal `<dialog>` opened from the URL hash. A direct link opens it, and 
 - "Try it live ↗" (weight 500) when the project is hosted;
 - the video when present;
 - the Graphite overview;
-- the Live Diagram, with its caption and Pause/Play/Replay control, or a still of the running app with its caption;
+- the Live Diagram, with its caption and Pause/Play/Replay control (HR Sentiment Analysis has its video instead);
 - the gesture panels or the code listing;
 - Details (Facts);
 - the foot: tags on the left and "Source on GitHub" on the right, under a hairline.
@@ -335,11 +335,11 @@ A single line of 18 monochrome logos for the main technologies, sliding right to
 - **Pausing:** none. By the owner's choice it never pauses, not even on hover, and has no Pause button.
 - **Reduced motion:** the strip stops, loses the mask and wraps as a static grid of logos.
 
-### Demo Video (slot)
-None is populated yet. When present, it leads the dialog at full width, with the 14px radius and a Panel fill before load. It has native controls and never autoplays. A visible Slate caption sits 0.625rem below it as the text alternative.
+### Demo Video
+HR Sentiment Analysis has one (2026-11-28): a one-minute tour of the app with sample data (`public/videos/hr-sentiment-analysis.mp4`, 1920 by 1080, about 7 MB, set to music), with its title frame as the poster. It takes the place of a live diagram. It sits under "Try it live", at full width, with the 14px radius and a Panel fill before load. It has native controls and never autoplays. A visible Slate caption sits 0.625rem below it as the text alternative.
 
 ### Live Diagram
-Each featured pop-up shows its project working, animated from the repo's code. The owner picked this quiet diagram over a terminal or a code walk-through (2026-10-22). It is a Panel block (12px radius, 1.125rem by 1.25rem padding) under the overview. Timelines are pure functions of time in `src/lib/demo.ts`, and the data lives on each project in `featured.ts`. HR Sentiment Analysis shows a still instead: the app's dashboard with sample data, from its README, cropped to the app window (`public/hr-dashboard.jpg`, 1532 by 778), in a 12px-radius frame with the caption below. No model output is invented.
+Each featured pop-up shows its project working, animated from the repo's code. The owner picked this quiet diagram over a terminal or a code walk-through (2026-10-22). It is a Panel block (12px radius, 1.125rem by 1.25rem padding) under the overview. Timelines are pure functions of time in `src/lib/demo.ts`, and the data lives on each project in `featured.ts`. HR Sentiment Analysis has no live diagram; its Demo Video shows the app instead.
 - **Stops:** the project's layers as 11px Paper dots on a 1px Hairline Strong line, in Caption type. They run down on phones and across from 40rem. A reached stop gets a Signal Blue ring and Ink text. A planned stage, not built yet, has a dashed ring and a Slate "planned" reading, and the pulse goes hollow while it crosses one.
 - **Pulse:** an 11px Signal Blue dot with a soft 4px halo. It eases between stops, takes longer to skip one, and comes back the way it went to the stop that answers.
 - **Pipeline** (uptime-monitor): the finished design from the owner's plan, API, PostgreSQL, Scheduler, Queue, Worker, Checker and Alerts, with the planned stages dashed. First the create request runs API to PostgreSQL and back. Then two sample checks of the same monitor run from PostgreSQL to the Checker: one up, with the checker's result fields, and one that times out and goes on to Alerts. The head shows the method (or CHECK) in a Paper chip with the path or URL, then the sample body or interval in Slate Mono. Once answered, a pill (a blue tint for 201 or Up, a Hairline Strong ring for Down) sits beside the response body or the result fields. Room for two detail lines is reserved, so the line never jumps.

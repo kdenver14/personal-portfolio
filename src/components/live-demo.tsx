@@ -1,8 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
-import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode } from "@/domain/datasheet";
+import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode, LiveDiagram } from "@/domain/datasheet";
 import { type OperatorFrame, demoDuration, gestureAt, modeBefore, operatorsAt, pipelineAt } from "@/lib/demo";
 import { HAND_CONNECTIONS, type HandPoses, lerpPose, project, type Point } from "@/lib/landmarks";
 import { useProjectOpen } from "./project-dialog";
@@ -255,13 +254,10 @@ interface DemoProps {
   hand: HandPoses | null;
 }
 
-function DemoScreen({ demo, hand, ms }: DemoProps & { ms: number }) {
+function DemoScreen({ demo, hand, ms }: PlayerProps & { ms: number }) {
   switch (demo.kind) {
     case "pipeline":
       return <PipelineScreen demo={demo} ms={ms} />;
-    case "analysis":
-      // Shown as a still by DemoFigure, never played.
-      return null;
     case "operators":
       return <OperatorsScreen demo={demo} ms={ms} />;
     case "gesture":
@@ -272,7 +268,9 @@ function DemoScreen({ demo, hand, ms }: DemoProps & { ms: number }) {
   }
 }
 
-function DemoPlayer({ demo, hand, autoplay }: DemoProps & { autoplay: boolean }) {
+type PlayerProps = Omit<DemoProps, "demo"> & { demo: LiveDiagram };
+
+function DemoPlayer({ demo, hand, autoplay }: PlayerProps & { autoplay: boolean }) {
   const { ms, status, toggle } = usePlayback(demoDuration(demo), autoplay);
   return (
     <figure className="replay demo">
@@ -292,20 +290,12 @@ function DemoPlayer({ demo, hand, autoplay }: DemoProps & { autoplay: boolean })
 }
 
 /** A featured project's live diagram: plays from the top each time its pop-up opens, still on the last frame
-    otherwise. An `analysis` demo is a still of the running app instead. */
+    otherwise. An `analysis` project has none; its video shows the app. */
 export function DemoFigure({ id, demo, hand }: DemoProps & { id: string }) {
   const open = useProjectOpen(id);
   if (demo.kind === "analysis") {
-    const { src, width, height } = demo.screenshot;
-    // The caption carries the description, so the image itself stays silent.
-    return (
-      <figure className="replay demo">
-        <Image className="demo-still" src={src} width={width} height={height} alt="" unoptimized />
-        <figcaption className="replay-caption">
-          <span>{demo.description}</span>
-        </figcaption>
-      </figure>
-    );
+    // Its video, near the top of the pop-up, shows the app instead.
+    return null;
   }
   return <DemoPlayer key={open ? "open" : "closed"} demo={demo} hand={hand} autoplay={open} />;
 }

@@ -22,11 +22,14 @@ export const FEATURED: readonly FeaturedProject[] = [
       { label: "Team", value: "4" },
     ],
     tags: ["TypeScript", "Next.js", "Python", "PyTorch", "Prisma"],
-    demo: {
-      kind: "analysis",
+    demo: { kind: "analysis" },
+    video: {
+      src: "/videos/hr-sentiment-analysis.mp4",
+      poster: "/videos/hr-sentiment-analysis.jpg",
+      width: 1920,
+      height: 1080,
       description:
-        "The running app's dashboard, with sample data: sessions analysed, the sentiment split, the top emotions and the 30-day emotion trend.",
-      screenshot: { src: "/hr-dashboard.jpg", width: 1532, height: 778 },
+        "A one-minute tour of the app with sample data: a session's transcript labeled line by line, the emotion and sentiment summary, searching the transcript, matching meeting speakers to employees, the employee and team dashboards, this month against last month, PDF and CSV export, and the quarterly report.",
     },
     liveUrl: "https://hr-analysis.tailcbe27e.ts.net/",
   },

@@ -1435,14 +1435,6 @@
     animation: demo-in var(--t-fast) var(--ease-out);
   }
 
-  /* A still of the running app, for a project shown rather than animated. */
-  .demo-still {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.75rem;
-  }
-
   /* The hand sits above the readings on phones and beside them from 40rem. */
   .demo-gesture {
     display: grid;

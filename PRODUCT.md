@@ -30,7 +30,7 @@ Visitors are on desktop between other tabs, or on a phone from a LinkedIn messag
 
 - Static site, no backend, no CMS.
 - All project facts come from public GitHub repos; links must go to `github.com/kdenver14/<repo>`.
-- No live demos are deployed for any project today. The owner is recording demo videos (2026-10-20); featured projects take an optional MP4 with a visible description.
+- No live demos are deployed for any project except the thesis, which is served from the owner's machine over Tailscale. The owner is recording demo videos (2026-10-20); featured projects take an optional MP4 with a visible description. The thesis has one since 2026-11-28.
 - LinkedIn (added 2026-10-20): https://www.linkedin.com/in/kurt-chavez-952383290/ (the résumé shows "kurt-chavez" as text, but its link points here)
 - Undecided: résumé PDF, custom domain.
 

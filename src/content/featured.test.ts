@@ -30,11 +30,10 @@ describe("FEATURED demos", () => {
   });
 });
 
-describe("FEATURED stills", () => {
-  it("points every analysis screenshot at a file in public/", () => {
-    const missing = FEATURED.flatMap(({ demo }) =>
-      demo.kind === "analysis" && !existsSync(join(process.cwd(), "public", demo.screenshot.src)) ? [demo.screenshot.src] : [],
-    );
-    expect(missing).toEqual([]);
+describe("FEATURED videos", () => {
+  it("points every video and its cover image at a file in public/", () => {
+    const files = FEATURED.flatMap(({ video }) => (video ? [video.src, video.poster] : []));
+    expect(files.length).toBeGreaterThan(0);
+    expect(files.filter((file) => !existsSync(join(process.cwd(), "public", file)))).toEqual([]);
   });
 });

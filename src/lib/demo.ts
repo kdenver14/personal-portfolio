@@ -1,6 +1,6 @@
 /** Pure timelines for the featured projects' live diagrams: what each one shows `ms` into its demo. */
 
-import type { CheckSample, Demo, DemoRequest, GestureBeat, GestureMode, OperatorBeat } from "@/domain/datasheet";
+import type { CheckSample, DemoRequest, GestureBeat, GestureMode, LiveDiagram, OperatorBeat } from "@/domain/datasheet";
 import { segmentAt } from "./timeline";
 
 /** Time for the pulse to travel from one stop to the next; skipping stops takes proportionally longer. */
@@ -193,13 +193,10 @@ export function operatorsAt(initial: number, beats: readonly OperatorBeat[], hea
 }
 
 /** How long a demo runs, in ms; at or past this it shows its final frame. */
-export function demoDuration(demo: Demo): number {
+export function demoDuration(demo: LiveDiagram): number {
   switch (demo.kind) {
     case "pipeline":
       return requestSpan(demo.create) + demo.checks.reduce((sum, check) => sum + checkSpan(check), 0);
-    case "analysis":
-      // A still has no timeline.
-      return 0;
     case "gesture":
       return demo.beats.length * gestureSpan(demo.stops.length);
     case "operators":

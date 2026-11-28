@@ -68,7 +68,7 @@ export interface FeaturedProject {
   overview: readonly string[];
   facts: readonly Fact[];
   tags: readonly string[];
-  /** The mini demo in the project's pop-up: animated from the repo's code, or a still of the running app. */
+  /** The mini demo in the project's pop-up, animated from the repo's code (`analysis` shows the video instead). */
   demo: Demo;
   /** Where the project is hosted, for visitors to try. */
   liveUrl?: string;
@@ -176,13 +176,6 @@ export interface CheckSample {
   readonly failure?: string;
 }
 
-/** A still image of a project, with its pixel size so the page reserves the space before it loads. */
-export interface ProjectImage {
-  readonly src: string;
-  readonly width: number;
-  readonly height: number;
-}
-
 export type GestureMode = "DRAW" | "VOLUME" | "CLICK";
 
 /** A hand pose held long enough to act on: the gesture it is read as, the mode it leaves, and what happens. */
@@ -218,7 +211,7 @@ interface DemoBase {
   readonly description: string;
 }
 
-/** A featured project's mini demo: animated from its repository's code, or (`analysis`) a still of the app. */
+/** A featured project's mini demo, animated from its repository's code; `analysis` has none and shows its video. */
 export type Demo =
   | (DemoBase & {
       readonly kind: "pipeline";
@@ -227,11 +220,6 @@ export type Demo =
       readonly create: DemoRequest;
       readonly monitor: { readonly url: string; readonly interval: number };
       readonly checks: readonly CheckSample[];
-    })
-  | (DemoBase & {
-      readonly kind: "analysis";
-      /** A still of the running app, shown in place of an animation; the description is its caption. */
-      readonly screenshot: ProjectImage;
     })
   | (DemoBase & {
       readonly kind: "operators";
@@ -245,4 +233,9 @@ export type Demo =
       readonly stops: readonly string[];
       readonly initialMode: GestureMode;
       readonly beats: readonly GestureBeat[];
-    });
+    })
+  /** Shown through the project's video instead of a live diagram; the row still gets its own mark. */
+  | { readonly kind: "analysis" };
+
+/** A demo that plays as a live diagram. */
+export type LiveDiagram = Exclude<Demo, { readonly kind: "analysis" }>;
