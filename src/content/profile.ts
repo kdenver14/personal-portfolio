@@ -31,7 +31,7 @@ export const RESUME_LABEL = "PDF, 1 page";
 export const DESCRIPTOR = `${ROLE} building full-stack TypeScript, C++ and Python`;
 
 export const BIO: readonly string[] = [
-  "I build full-stack web apps in TypeScript, small machine-learning tools in Python, and C++ that cares where its memory goes.",
+  "I build full-stack web apps in TypeScript and small machine-learning tools in Python.",
   "I started on C++, so I still ask who owns a pointer before asking what it does. Several of these projects were written with and without AI, on purpose, as practice.",
 ];
 
