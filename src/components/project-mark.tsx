@@ -18,8 +18,8 @@ const PULSE_RADIUS = 2;
 const WAVE_HEIGHTS = [8, 14, 22, 12, 26, 18, 9, 4, 16, 30, 20, 34, 24, 12, 6, 18, 28, 14, 22, 10, 16, 8];
 /** The bars the second speaker says. */
 const SECOND_SPEAKER = new Set([7, 8, 9, 10, 11, 12, 13, 14]);
-const WAVE_STEP = 4;
 const WAVE_BAR = 2.2;
+const WAVE_STEP = (WIDTH - INSET - WAVE_BAR) / (WAVE_HEIGHTS.length - 1);
 const PLAYHEAD_WIDTH = 1.4;
 
 const JOINT_RADIUS = 1.6;
@@ -78,12 +78,14 @@ function WaveformMark() {
   return (
     <>
       {WAVE_HEIGHTS.map((height, i) => {
-        const delay: CSSVars = { "--at": String(i / WAVE_HEIGHTS.length) };
+        const x = at(INSET / 2 + i * WAVE_STEP);
+        // The playhead's share of its sweep when it reaches this bar's centre.
+        const delay: CSSVars = { "--at": String(at((x + WAVE_BAR / 2) / WIDTH)) };
         return (
           <rect
             key={i}
             className={SECOND_SPEAKER.has(i) ? "mark-wave is-second" : "mark-wave"}
-            x={INSET / 2 + i * WAVE_STEP}
+            x={x}
             y={HEIGHT / 2 - height / 2}
             width={WAVE_BAR}
             height={height}
@@ -143,7 +145,8 @@ function MarkBody({ demo }: { demo: Demo }) {
   }
 }
 
-/** A small drawing of a featured project's demo, from the same data; it plays one beat when its row is pointed at. */
+/** A small drawing of a featured project, from its demo data (the thesis waveform is illustrative); it plays one
+    beat when its row is pointed at. */
 export function ProjectMark({ demo }: { demo: Demo }) {
   return (
     <svg className="project-mark" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">

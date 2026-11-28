@@ -68,7 +68,7 @@ export interface FeaturedProject {
   overview: readonly string[];
   facts: readonly Fact[];
   tags: readonly string[];
-  /** The animated mini demo in the project's pop-up. */
+  /** The mini demo in the project's pop-up: animated from the repo's code, or a still of the running app. */
   demo: Demo;
   /** Where the project is hosted, for visitors to try. */
   liveUrl?: string;
@@ -218,7 +218,7 @@ interface DemoBase {
   readonly description: string;
 }
 
-/** A featured project's animated mini demo, drawn from its repository's code. */
+/** A featured project's mini demo: animated from its repository's code, or (`analysis`) a still of the app. */
 export type Demo =
   | (DemoBase & {
       readonly kind: "pipeline";

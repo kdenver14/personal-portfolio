@@ -11,7 +11,7 @@ const LINKS = [
   { id: "activity", label: "Contact" },
 ] as const;
 const SECTIONS = LINKS.map((link) => link.id);
-/** A section counts as current once its heading rises above this share of the viewport. */
+/** A section counts as current once its top rises above this share of the viewport. */
 const ACTIVE_LINE = 0.3;
 /** No element has this id, so the browser scrolls to the very top: the intro alone, as on a first visit. */
 const TOP_HASH = "#top";
@@ -25,10 +25,10 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-/** Within this many px of the page end, the last section counts as current even if its heading sits low. */
+/** Within this many px of the page end, the last section counts as current even if its top sits low. */
 const BOTTOM_SLACK = 2;
 
-/** The last section whose heading has passed the active line, or the last one once the page can't scroll further. */
+/** The last section whose top has passed the active line, or the last one once the page can't scroll further. */
 function currentSection(): string | null {
   const root = document.documentElement;
   if (window.scrollY + window.innerHeight >= root.scrollHeight - BOTTOM_SLACK) {

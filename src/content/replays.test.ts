@@ -25,6 +25,12 @@ describe("REPLAYS", () => {
   });
 });
 
+describe("FEATURED ids", () => {
+  it("clash with no section, whose id and `<id>-title` heading they would shadow", () => {
+    expect(FEATURED.map((project) => project.id).filter((id) => SECTION_IDS.includes(id))).toEqual([]);
+  });
+});
+
 describe("replayFor", () => {
   const replay: Replay = { id: "a", repo: "repo-a", kind: "pong", title: "A", description: "Plays A.", seconds: 1, speed: 1 };
 

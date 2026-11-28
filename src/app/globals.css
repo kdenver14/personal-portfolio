@@ -701,8 +701,13 @@
     }
 
     .project-row:has(.project-name:focus-visible) .mark-wave {
+      fill-opacity: 0.4;
       animation: mark-lit var(--sweep) linear infinite;
       animation-delay: calc(var(--sweep) * var(--at));
+    }
+
+    .project-row:has(.project-name:focus-visible) .mark-wave.is-second {
+      fill-opacity: 0.2;
     }
   }
 
@@ -721,8 +726,13 @@
     }
 
     .project-row:hover .mark-wave {
+      fill-opacity: 0.4;
       animation: mark-lit var(--sweep) linear infinite;
       animation-delay: calc(var(--sweep) * var(--at));
+    }
+
+    .project-row:hover .mark-wave.is-second {
+      fill-opacity: 0.2;
     }
   }
 
@@ -755,7 +765,7 @@
     }
   }
 
-  /* A bar the playhead has just passed reads at full strength, then settles back. */
+  /* While the waveform plays its bars dim; a bar the playhead has just passed reads at full strength, then settles. */
   @keyframes mark-lit {
     0%,
     60% {

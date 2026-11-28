@@ -291,7 +291,8 @@ function DemoPlayer({ demo, hand, autoplay }: DemoProps & { autoplay: boolean })
   );
 }
 
-/** A featured project's live diagram: plays from the top each time its pop-up opens, still on the last frame otherwise. */
+/** A featured project's live diagram: plays from the top each time its pop-up opens, still on the last frame
+    otherwise. An `analysis` demo is a still of the running app instead. */
 export function DemoFigure({ id, demo, hand }: DemoProps & { id: string }) {
   const open = useProjectOpen(id);
   if (demo.kind === "analysis") {

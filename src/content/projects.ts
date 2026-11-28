@@ -1,8 +1,8 @@
 import type { Project, ProjectStatus } from "@/domain/datasheet";
 
 /**
- * The repositories the site shows, newest first: the four featured ones and the six More projects, each of
- * which has a replay. Everything else is one link away on GitHub.
+ * The repositories the site shows, newest first: the featured ones and the More projects, each of which has a
+ * replay. Everything else is one link away on GitHub.
  */
 export const PROJECTS: readonly Project[] = [
   { repo: "Thesis-Emotion-and-Sentiment-Analysis-for-HR", name: "HR Sentiment Analysis", function: "Emotion and sentiment for every line of an HR video", language: "TypeScript" },

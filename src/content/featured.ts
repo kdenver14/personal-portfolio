@@ -11,7 +11,6 @@ export const FEATURED: readonly FeaturedProject[] = [
     summary: "Emotion and sentiment for every line of an HR video.",
     overview: [
       "Our BS Computer Science thesis, built by a team of four. Upload a recorded HR interview or meeting, and every spoken line comes back labeled with one of 7 emotions and one of 3 sentiments, read from the face, the voice and the words together.",
-      "Whisper writes the transcript and pyannote works out who is talking. The model comes from Andreas Trolle's ai-video-sentiment-model (MIT); we trained it on MELD and built the HR system around it: a dashboard, session pages, quarterly reports, and Staff, Manager and Director accounts with a 6-digit email code at login.",
     ],
     facts: [
       { label: "Web app", value: "Next.js 15 (T3 Stack), Prisma, SQLite" },
@@ -27,7 +26,7 @@ export const FEATURED: readonly FeaturedProject[] = [
       kind: "analysis",
       description:
         "The running app's dashboard, with sample data: sessions analysed, the sentiment split, the top emotions and the 30-day emotion trend.",
-      screenshot: { src: "/hr-dashboard.jpg", width: 1920, height: 1080 },
+      screenshot: { src: "/hr-dashboard.jpg", width: 1532, height: 778 },
     },
     liveUrl: "https://hr-analysis.tailcbe27e.ts.net/",
   },

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import samples from "../data/gesture-samples.json";
 import { parseGestureFile } from "../lib/landmarks";
@@ -25,5 +27,14 @@ describe("FEATURED demos", () => {
     const gestures = FEATURED.flatMap(({ demo }) => (demo.kind === "gesture" ? demo.beats.map((beat) => beat.gesture) : []));
     expect(gestures.length).toBeGreaterThan(0);
     expect(gestures.filter((gesture) => !recorded.has(gesture))).toEqual([]);
+  });
+});
+
+describe("FEATURED stills", () => {
+  it("points every analysis screenshot at a file in public/", () => {
+    const missing = FEATURED.flatMap(({ demo }) =>
+      demo.kind === "analysis" && !existsSync(join(process.cwd(), "public", demo.screenshot.src)) ? [demo.screenshot.src] : [],
+    );
+    expect(missing).toEqual([]);
   });
 });
