@@ -12,8 +12,8 @@ export const EMAIL_USER = "kurtdenverchavez2005";
 export const EMAIL_DOMAIN = "gmail.com";
 export const EMAIL = `${EMAIL_USER}@${EMAIL_DOMAIN}`;
 export const EMAIL_URL = `mailto:${EMAIL}`;
-export const LINKEDIN_URL = "https://www.linkedin.com/in/kurt-chavez/";
-export const LINKEDIN_LABEL = "linkedin.com/in/kurt-chavez";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/kurt-chavez-952383290/";
+export const LINKEDIN_LABEL = "linkedin.com/in/kurt-chavez-952383290";
 
 export const LOCATION_SHORT = "Antipolo, PH";
 export const LOCATION = "Antipolo, Philippines";
