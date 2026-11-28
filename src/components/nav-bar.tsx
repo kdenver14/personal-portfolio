@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import Link from "next/link";
+import { type MouseEvent, useSyncExternalStore } from "react";
 import { RESUME_URL, SITE_TITLE } from "@/content/profile";
 
 const LINKS = [
@@ -13,8 +14,18 @@ const LINKS = [
 const SECTIONS = LINKS.map((link) => link.id);
 /** A section counts as current once its top rises above this share of the viewport. */
 const ACTIVE_LINE = 0.3;
-/** No element has this id, so the browser scrolls to the very top: the intro alone, as on a first visit. */
-const TOP_HASH = "#top";
+/** The main mouse button; other buttons and modifier keys keep the browser's own open-in-new-tab handling. */
+const PRIMARY_BUTTON = 0;
+
+/** Scrolls back to the intro in place and drops any section hash, so the URL stays the bare home page. */
+function scrollToTop(event: MouseEvent<HTMLAnchorElement>): void {
+  if (event.button !== PRIMARY_BUTTON || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  if (window.location.hash) {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
 
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -43,9 +54,9 @@ export function NavBar() {
   const current = useSyncExternalStore(subscribe, currentSection, () => null);
   return (
     <nav className="navbar" aria-label="Sections">
-      <a className="navbar-brand" href={TOP_HASH}>
+      <Link className="navbar-brand" href="/" onClick={scrollToTop}>
         {SITE_TITLE}
-      </a>
+      </Link>
       <ul className="navbar-links">
         {LINKS.map((link) => (
           <li key={link.id}>
